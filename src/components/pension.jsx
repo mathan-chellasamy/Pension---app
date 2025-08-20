@@ -124,7 +124,7 @@ function App() {
     let totalLOPDaysAll = lopYrs * 365 + lopMonths * 30 + lopDays;
     let totalBoyDaysAll = boyYrs * 365 + boyMonths * 30 + boyDays;
     let totalSuspensionDaysAll = suspensionYrs * 365 + suspensionMonths * 30 + suspensionDays;
-
+    
     // Total non-qualifying days
     let totalNonQualifyingDays = totalLOPDaysAll + totalBoyDaysAll + totalSuspensionDaysAll;
     let netDays = totalGrossDaysAll - totalNonQualifyingDays;
@@ -144,7 +144,7 @@ function App() {
     // beyond a full 6-month block, count as another half year.
     // This condition might need refinement based on exact rules (e.g., usually 3 months + 1 day makes a half year)
     if (netDaysFinal > 0 || (totalNetMonths % 6 !== 0 && totalNetMonths % 6 >= 3)) { // Assuming >3 months or any remaining days after months count as half year
-      numberOfHalfYears += 1;
+        numberOfHalfYears += 1;
     }
 
     // 4. Pension Amount (LPD * NO OF HALF YEARS / (2 * 60))
@@ -1052,11 +1052,174 @@ function App() {
                 </div>
               </div>
             </div>
+
+            {/* DCRG Card (Re-numbered to 14) */}
+            <div className="card mb-4">
+              <div className="card-header">14. DEATH CUM RETIREMENT GRATUITY (DCRG)</div>
+              <div className="card-body">
+                <div className="row mb-3">
+                  <label className="col-sm-6 col-form-label">DOR/DOD:</label>
+                  <div className="col-sm-6 d-flex align-items-center">
+                    <span className="form-control bg-light text-value">
+                      {formData.dateOfDeath || formData.dateRetirement ? formatDateToDisplay(parseYyyyMmDd(formData.dateOfDeath || formData.dateRetirement)) : 'N/A'}
+                    </span>
+                  </div>
+                </div>
+                <div className="row mb-3">
+                  <label className="col-sm-6 col-form-label">(LPD+DA)*NO OF HALF YEARS/4:</label>
+                  <div className="col-sm-6 d-flex align-items-center">
+                    <span className="form-control bg-light text-value">
+                      {calculatedValues.dcrgGross.toLocaleString('en-IN')}
+                    </span>
+                  </div>
+                </div>
+                <div className="row mb-3">
+                  <label className="col-sm-6 col-form-label">LPD:</label>
+                  <div className="col-sm-6 d-flex align-items-center">
+                    <span className="form-control bg-light text-value">
+                      {formData.lastPayDrawn.toLocaleString('en-IN')}
+                    </span>
+                  </div>
+                </div>
+                <div className="row mb-3">
+                  <label htmlFor="daPercentage" className="col-sm-6 col-form-label">
+                    DA %:
+                  </label>
+                  <div className="col-sm-6">
+                    <input
+                      type="number"
+                      className="form-control"
+                      id="daPercentage"
+                      name="daPercentage"
+                      value={formData.daPercentage}
+                      onChange={handleChange}
+                      placeholder="Enter DA percentage"
+                    />
+                  </div>
+                </div>
+                <div className="row mb-3">
+                  <label className="col-sm-6 col-form-label">DA (RS):</label>
+                  <div className="col-sm-6 d-flex align-items-center">
+                    <span className="form-control bg-light text-value">
+                      {calculatedValues.daAmount.toLocaleString('en-IN')}
+                    </span>
+                  </div>
+                </div>
+                <div className="row mb-3">
+                  <label className="col-sm-6 col-form-label">GROSS (RS):</label>
+                  <div className="col-sm-6 d-flex align-items-center">
+                    <span className="form-control bg-light text-value">
+                      {calculatedValues.dcrgGross.toLocaleString('en-IN')}
+                    </span>
+                  </div>
+                </div>
+                <div className="row mb-3">
+                  <label htmlFor="recoveryAmount" className="col-sm-6 col-form-label">
+                    RECOVERY (RS):
+                  </label>
+                  <div className="col-sm-6">
+                    <input
+                      type="number"
+                      className="form-control"
+                      id="recoveryAmount"
+                      name="recoveryAmount"
+                      value={formData.recoveryAmount}
+                      onChange={handleChange}
+                      placeholder="Enter Recovery Amount"
+                    />
+                  </div>
+                </div>
+                <div className="row mb-3">
+                  <label className="col-sm-6 col-form-label">TOTAL (RS):</label>
+                  <div className="col-sm-6 d-flex align-items-center">
+                    <span className="form-control bg-light text-value">
+                      {calculatedValues.dcrgGross.toLocaleString('en-IN')}
+                    </span>
+                  </div>
+                </div>
+                <div className="row mb-3">
+                  <label className="col-sm-6 col-form-label">NET DCRG (RS):</label>
+                  <div className="col-sm-6 d-flex align-items-center">
+                    <span className="form-control bg-light text-value">
+                      {calculatedValues.netDcrg.toLocaleString('en-IN')}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Commutation Card (Re-numbered to 15) */}
+            <div className="card mb-4">
+              <div className="card-header">15. COMMUTATION</div>
+              <div className="card-body">
+                <div className="row mb-3">
+                  <label htmlFor="commutationPension" className="col-sm-6 col-form-label">
+                    1) PENSION (RS):
+                  </label>
+                  <div className="col-sm-6">
+                    <input
+                      type="number"
+                      className="form-control"
+                      id="commutationPension"
+                      name="commutationPension"
+                      value={formData.commutationPension}
+                      onChange={handleChange}
+                      placeholder="Enter Pension Amount"
+                    />
+                  </div>
+                </div>
+                <div className="row mb-3">
+                  <label htmlFor="commutationOneThirdPension" className="col-sm-6 col-form-label">
+                    2) 1/3 PENSION (RS):
+                  </label>
+                  <div className="col-sm-6">
+                    <input
+                      type="number"
+                      className="form-control"
+                      id="commutationOneThirdPension"
+                      name="commutationOneThirdPension"
+                      value={formData.commutationOneThirdPension}
+                      onChange={handleChange}
+                      placeholder="Enter 1/3 Pension Amount"
+                    />
+                  </div>
+                </div>
+                <div className="row mb-3">
+                  <label htmlFor="commutationOther" className="col-sm-6 col-form-label">
+                    3) Other:
+                  </label>
+                  <div className="col-sm-6">
+                    <input
+                      type="text"
+                      className="form-control"
+                      id="commutationOther"
+                      name="commutationOther"
+                      value={formData.commutationOther}
+                      onChange={handleChange}
+                      placeholder="Enter Other Commutation Details"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Action Buttons at the bottom right */}
+        <div className="row mt-4">
+          <div className="col-12 d-flex justify-content-end gap-3">
+            <button type="button" className="btn btn-success">
+              Accept
+            </button>
+            <button type="button" className="btn btn-primary">
+              Submit
+            </button>
+            <button type="button" className="btn btn-secondary">
+              Remarks
+            </button>
           </div>
         </div>
       </div>
-
-
     </>
   );
 }
