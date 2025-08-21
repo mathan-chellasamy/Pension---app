@@ -1,0 +1,23 @@
+.Signin-form {
+  background: #fff;
+  border-radius: 12px;
+}
+.signin-section {
+  background: #f5f8fa; /* light bg */
+  padding: 20px;
+}
+.Signin-form .form-control {
+  padding: 10px;
+  border-radius: 8px;
+}
+
+
+@media (max-width: 576px) {
+  .Signin-form {
+    padding: 20px;
+  }
+  .signup-section,
+  .forgot-section {
+    font-size: 14px;
+  }
+}
