@@ -1,130 +1,47 @@
 import React, { useState, useEffect, useCallback } from 'react';
 
-// Sample data to pre-populate the form for demonstration
-const sampleData = {
-  "municipal_pension_verification": {
-    "NAKA_NO": "NAKA12345",
-    "NIMU_NO": "NIMU67890",
-    "PPO_NO": "PPO112233"
-  },
-  "employee_details": {
-    "municipality": "Chennai Municipality",
-    "name_of_employee": "Ravi Kumar",
-    "post": "Senior Clerk",
-    "address": {
-      "line1": "123, Gandhi Street",
-      "line2": "Anna Nagar, Chennai"
-    }
-  },
-  "service_retirement_details": {
-    "date_of_birth": "1960-05-15",
-    "date_of_appointment_consolidated": "1985-07-10",
-    "date_of_appointment_regular": "1987-01-01",
-    "date_of_retirement": "2020-05-31",
-    "date_of_death": "", // This can be empty if not applicable
-    "nature_of_retirement": "Superannuation",
-    "last_pay_drawn": 75000
-  },
-  "qualifying_service": {
-    "period_of_regular_service": {
-      "from": "1987-01-01",
-      "to": "2020-05-31"
-    },
-    "period_of_contingency_service_half": {
-      "years": 2,
-      "months": 0,
-      "days": 0
-    },
-    "total_gross_service": {
-      "years": 33,
-      "months": 5,
-      "days": 0
-    },
-    "non_qualifying_service": {
-      "boy_service": {
-        "years": 0,
-        "months": 0,
-        "days": 0
-      },
-      "suspension_period": {
-        "years": 0,
-        "months": 6,
-        "days": 0
-      },
-      "leave_on_loss_of_pay": {
-        "years": 0,
-        "months": 2,
-        "days": 0
-      }
-    },
-    "net_qualifying_service": { // This will be calculated, but sample provides expected output
-      "years": 32,
-      "months": 9,
-      "days": 0
-    },
-    "no_of_half_years": 66 // This will be calculated, but sample provides expected output
-  },
-  "pension_calculation": {
-    "pension_rs": 41250, // Calculated
-    "formula": "LPD × NO OF HALF YEARS / 2 × 60 (75000 × 66 / 120)",
-    "from": "2020-06-01" // Based on retirement date
-  },
-  "family_pension_details": {
-    "family_pensioner_name": "Lakshmi Ravi",
-    "dob": "1965-03-20",
-    "add_years": 7, // For total DOB calculation if applicable
-    "total_dob_calculated": "1972-03-20", // Calculated
-    "dod": "", // Date of Death of pensioner for family pension start date if applicable
-    "enhanced_family_pension_rs": 22500, // Calculated
-    "from": "2020-06-01", // Start of enhanced period
-    "to": "2027-03-19", // End of enhanced period (e.g., 7 years from date of death or retirement + pensioner DOB + 7 years)
-    "ordinary_family_pension_rs": 18750, // Calculated
-    "formula": "LPD × 30% (75000 × 0.30)"
-  }
-};
-
 // Main App Component for the Pension Calculator
 function App() {
-  // State to hold all form data, initialized with sampleData
+  // State to hold all form data, initialized with empty or default values
   const [formData, setFormData] = useState({
-    ppoNo: sampleData.municipal_pension_verification.PPO_NO,
-    nakanaNo: sampleData.municipal_pension_verification.NAKA_NO,
-    nimuNo: sampleData.municipal_pension_verification.NIMU_NO,
-    municipality: sampleData.employee_details.municipality,
-    employeeName: sampleData.employee_details.name_of_employee,
-    post: sampleData.employee_details.post,
-    addressLine1: sampleData.employee_details.address.line1,
-    addressLine2: sampleData.employee_details.address.line2,
-    employeeDob: sampleData.service_retirement_details.date_of_birth,
-    dateAppointmentConsolidated: sampleData.service_retirement_details.date_of_appointment_consolidated,
-    dateAppointmentRegular: sampleData.service_retirement_details.date_of_appointment_regular,
-    dateRetirement: sampleData.service_retirement_details.date_of_retirement,
-    dateOfDeath: sampleData.service_retirement_details.date_of_death,
-    natureRetirement: sampleData.service_retirement_details.nature_of_retirement,
-    lastPayDrawn: sampleData.service_retirement_details.last_pay_drawn,
-    grossServiceYears: sampleData.qualifying_service.total_gross_service.years,
-    grossServiceMonths: sampleData.qualifying_service.total_gross_service.months,
-    grossServiceDays: sampleData.qualifying_service.total_gross_service.days,
-    periodRegularServiceFrom: sampleData.qualifying_service.period_of_regular_service.from,
-    periodRegularServiceTo: sampleData.qualifying_service.period_of_regular_service.to,
-    periodContingencyServiceYears: sampleData.qualifying_service.period_of_contingency_service_half.years,
-    periodContingencyServiceMonths: sampleData.qualifying_service.period_of_contingency_service_half.months,
-    periodContingencyServiceDays: sampleData.qualifying_service.period_of_contingency_service_half.days,
-    nonQualifyingBoyServiceYears: sampleData.qualifying_service.non_qualifying_service.boy_service.years,
-    nonQualifyingBoyServiceMonths: sampleData.qualifying_service.non_qualifying_service.boy_service.months,
-    nonQualifyingBoyServiceDays: sampleData.qualifying_service.non_qualifying_service.boy_service.days,
-    nonQualifyingSuspensionYears: sampleData.qualifying_service.non_qualifying_service.suspension_period.years,
-    nonQualifyingSuspensionMonths: sampleData.qualifying_service.non_qualifying_service.suspension_period.months,
-    nonQualifyingSuspensionDays: sampleData.qualifying_service.non_qualifying_service.suspension_period.days,
-    nonQualifyingLOPYears: sampleData.qualifying_service.non_qualifying_service.leave_on_loss_of_pay.years,
-    nonQualifyingLOPMonths: sampleData.qualifying_service.non_qualifying_service.leave_on_loss_of_pay.months,
-    nonQualifyingLOPDays: sampleData.qualifying_service.non_qualifying_service.leave_on_loss_of_pay.days,
-    familyPensionerName: sampleData.family_pension_details.family_pensioner_name,
-    familyPensionerDob: sampleData.family_pension_details.dob,
-    familyPensionerAddYears: sampleData.family_pension_details.add_years,
-    familyPensionEnhancedFrom: sampleData.family_pension_details.from,
-    familyPensionEnhancedTo: sampleData.family_pension_details.to,
-    familyPensionerDod: sampleData.family_pension_details.dod,
+    ppoNo: '',
+    nakanaNo: '',
+    nimuNo: '',
+    municipality: '', // Changed to directly store municipality name as text input
+    employeeName: '',
+    post: '',
+    addressLine1: '',
+    addressLine2: '',
+    employeeDob: '',
+    dateAppointmentConsolidated: '',
+    dateAppointmentRegular: '',
+    dateRetirement: '',
+    dateOfDeath: '',
+    natureRetirement: '',
+    lastPayDrawn: 0,
+    grossServiceYears: 0,
+    grossServiceMonths: 0,
+    grossServiceDays: 0,
+    periodRegularServiceFrom: '',
+    periodRegularServiceTo: '',
+    periodContingencyServiceYears: 0,
+    periodContingencyServiceMonths: 0,
+    periodContingencyServiceDays: 0,
+    nonQualifyingBoyServiceYears: 0,
+    nonQualifyingBoyServiceMonths: 0,
+    nonQualifyingBoyServiceDays: 0,
+    nonQualifyingSuspensionYears: 0,
+    nonQualifyingSuspensionMonths: 0,
+    nonQualifyingSuspensionDays: 0,
+    nonQualifyingLOPYears: 0,
+    nonQualifyingLOPMonths: 0,
+    nonQualifyingLOPDays: 0,
+    familyPensionerName: '',
+    familyPensionerDob: '',
+    familyPensionerAddYears: 0,
+    familyPensionEnhancedFrom: '',
+    familyPensionEnhancedTo: '',
+    familyPensionerDod: '',
     daPercentage: 50, // Default DA percentage
     recoveryAmount: 0,
     commutationPension: 0,
@@ -149,12 +66,20 @@ function App() {
     netDcrg: 0,
   });
 
-  // State to store uploaded PDF files
+  // State to store uploaded PDF files (client-side handling only for now)
   const [uploadedPdfs, setUploadedPdfs] = useState({
     dateAppointmentConsolidatedPdf: null,
     dateRetirementPdf: null,
     dateOfDeathPdf: null,
   });
+
+  // State for loading indicators and messages
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+
+  // Base URL for the backend API
+  const API_BASE_URL = 'http://139.59.25.185';
 
   // Helper to parse YYYY-MM-DD date string into a Date object
   const parseYyyyMmDd = (dateString) => {
@@ -174,55 +99,6 @@ function App() {
     const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
     const year = date.getFullYear();
     return `${day}.${month}.${year}`;
-  };
-
-  // Function to load sample data (useful for quick testing/reset)
-  const loadSampleData = () => {
-    setFormData({
-      ppoNo: sampleData.municipal_pension_verification.PPO_NO,
-      nakanaNo: sampleData.municipal_pension_verification.NAKA_NO,
-      nimuNo: sampleData.municipal_pension_verification.NIMU_NO,
-      municipality: sampleData.employee_details.municipality,
-      employeeName: sampleData.employee_details.name_of_employee,
-      post: sampleData.employee_details.post,
-      addressLine1: sampleData.employee_details.address.line1,
-      addressLine2: sampleData.employee_details.address.line2,
-      employeeDob: sampleData.service_retirement_details.date_of_birth,
-      dateAppointmentConsolidated: sampleData.service_retirement_details.date_of_appointment_consolidated,
-      dateAppointmentRegular: sampleData.service_retirement_details.date_of_appointment_regular,
-      dateRetirement: sampleData.service_retirement_details.date_of_retirement,
-      dateOfDeath: sampleData.service_retirement_details.date_of_death,
-      natureRetirement: sampleData.service_retirement_details.nature_of_retirement,
-      lastPayDrawn: sampleData.service_retirement_details.last_pay_drawn,
-      grossServiceYears: sampleData.qualifying_service.total_gross_service.years,
-      grossServiceMonths: sampleData.qualifying_service.total_gross_service.months,
-      grossServiceDays: sampleData.qualifying_service.total_gross_service.days,
-      periodRegularServiceFrom: sampleData.qualifying_service.period_of_regular_service.from,
-      periodRegularServiceTo: sampleData.qualifying_service.period_of_regular_service.to,
-      periodContingencyServiceYears: sampleData.qualifying_service.period_of_contingency_service_half.years,
-      periodContingencyServiceMonths: sampleData.qualifying_service.period_of_contingency_service_half.months,
-      periodContingencyServiceDays: sampleData.qualifying_service.period_of_contingency_service_half.days,
-      nonQualifyingBoyServiceYears: sampleData.qualifying_service.non_qualifying_service.boy_service.years,
-      nonQualifyingBoyServiceMonths: sampleData.qualifying_service.non_qualifying_service.boy_service.months,
-      nonQualifyingBoyServiceDays: sampleData.qualifying_service.non_qualifying_service.boy_service.days,
-      nonQualifyingSuspensionYears: sampleData.qualifying_service.non_qualifying_service.suspension_period.years,
-      nonQualifyingSuspensionMonths: sampleData.qualifying_service.non_qualifying_service.suspension_period.months,
-      nonQualifyingSuspensionDays: sampleData.qualifying_service.non_qualifying_service.suspension_period.days,
-      nonQualifyingLOPYears: sampleData.qualifying_service.non_qualifying_service.leave_on_loss_of_pay.years,
-      nonQualifyingLOPMonths: sampleData.qualifying_service.non_qualifying_service.leave_on_loss_of_pay.months,
-      nonQualifyingLOPDays: sampleData.qualifying_service.non_qualifying_service.leave_on_loss_of_pay.days,
-      familyPensionerName: sampleData.family_pension_details.family_pensioner_name,
-      familyPensionerDob: sampleData.family_pension_details.dob,
-      familyPensionerAddYears: sampleData.family_pension_details.add_years,
-      familyPensionEnhancedFrom: sampleData.family_pension_details.from,
-      familyPensionEnhancedTo: sampleData.family_pension_details.to,
-      familyPensionerDod: sampleData.family_pension_details.dod,
-      daPercentage: 50,
-      recoveryAmount: 0,
-      commutationPension: 0,
-      commutationOneThirdPension: 0,
-      commutationOther: '',
-    });
   };
 
   // Memoized function for all pension-related calculations
@@ -268,12 +144,11 @@ function App() {
     let netDaysFinal = remainingDays % 30;
 
     // 3. Number of Half Years for Pension Calculation
-    // Total months including any partial month from remaining days (if > 0 days, count as full month for simplicity)
     let totalNetMonthsForHalfYears = netYrs * 12 + netMonths;
     if (netDaysFinal > 0) {
       totalNetMonthsForHalfYears += 1; // Any remaining days roll up to next month for half-year calculation
     }
-
+    
     let numberOfHalfYears = Math.floor(totalNetMonthsForHalfYears / 6);
     // If the remainder of months is 3 or more, it counts as another half year
     if (totalNetMonthsForHalfYears % 6 >= 3) {
@@ -293,7 +168,6 @@ function App() {
     const daAmount = pensionAmount * (daPercent / 100);
 
     // 8. DCRG Gross ((LPD + DA) * NO OF HALF YEARS / 4)
-    // Using pensionAmount for LPD calculation in DCRG, as per common interpretation
     const dcrgGross = numberOfHalfYears > 0 ? ((lpd + daAmount) * numberOfHalfYears) / 4 : 0;
 
     // 9. Net DCRG (DCRG Gross - Recovery)
@@ -317,7 +191,7 @@ function App() {
     });
   }, [formData]); // Recalculate whenever formData changes
 
-  // Effect hook to run calculation on initial load and whenever formData changes
+  // Effect hook to run calculation whenever formData changes
   useEffect(() => {
     calculatePension();
   }, [formData, calculatePension]); // Depend on formData and calculatePension (memoized)
@@ -329,6 +203,9 @@ function App() {
       ...prev,
       [name]: type === 'number' ? parseFloat(value) : value,
     }));
+    // Clear messages/errors on input change
+    setMessage('');
+    setError('');
   };
 
   // Handle PDF file uploads
@@ -359,7 +236,7 @@ function App() {
       ppoNo: '',
       nakanaNo: '',
       nimuNo: '',
-      municipality: '',
+      municipality: '', // Changed to text input
       employeeName: '',
       post: '',
       addressLine1: '',
@@ -405,6 +282,176 @@ function App() {
       dateRetirementPdf: null,
       dateOfDeathPdf: null,
     });
+    setMessage('');
+    setError('');
+  };
+
+  // Handle form submission to POST pension details
+  const handleSubmit = async (e) => {
+    e.preventDefault(); // Prevent default form submission behavior
+    setLoading(true);
+    setMessage('');
+    setError('');
+
+    try {
+      // Construct the payload based on the expected API structure
+      const payload = {
+        municipal_pension_verification: {
+          NAKA_NO: formData.nakanaNo,
+          NIMU_NO: formData.nimuNo,
+          PPO_NO: formData.ppoNo,
+        },
+        employee_details: {
+          municipality: formData.municipality, // Now directly using the text input value
+          name_of_employee: formData.employeeName,
+          post: formData.post,
+          address: {
+            line1: formData.addressLine1,
+            line2: formData.addressLine2,
+          }
+        },
+        // Renamed from service_retirement_details based on error,
+        // or ensure backend maps service_retirement_details to service_details
+        service_details: { // Changed key from service_retirement_details based on error message
+          date_of_birth: formData.employeeDob,
+          date_of_appointment_consolidated: formData.dateAppointmentConsolidated || '', // Send empty string if empty
+          date_of_appointment_regular: formData.dateAppointmentRegular || '', // Send empty string if empty
+          date_of_retirement: formData.dateRetirement || '', // Send empty string if empty
+          date_of_death: formData.dateOfDeath || '', // Send empty string if empty
+          nature_of_retirement: formData.natureRetirement,
+          last_pay_drawn: formData.lastPayDrawn,
+        },
+        qualifying_service: {
+          period_of_regular_service: {
+            from: formData.periodRegularServiceFrom || '', // Send empty string if empty
+            to: formData.periodRegularServiceTo || '', // Send empty string if empty
+            // Explicitly set years, months, days to 0 as required by backend
+            years: 0,
+            months: 0,
+            days: 0,
+          },
+          period_of_contingency_service_half: {
+            years: Number(formData.periodContingencyServiceYears) || 0, // Ensure number type
+            months: Number(formData.periodContingencyServiceMonths) || 0, // Ensure number type
+            days: Number(formData.periodContingencyServiceDays) || 0, // Ensure number type
+          },
+          total_gross_service: { // Send calculated values if the backend expects them
+            years: calculatedValues.totalGrossServiceYears,
+            months: calculatedValues.totalGrossServiceMonths,
+            days: calculatedValues.totalGrossServiceDays,
+          },
+          non_qualifying_service: {
+            boy_service: {
+              years: Number(formData.nonQualifyingBoyServiceYears) || 0, // Ensure number type
+              months: Number(formData.nonQualifyingBoyServiceMonths) || 0, // Ensure number type
+              days: Number(formData.nonQualifyingBoyServiceDays) || 0, // Ensure number type
+            },
+            suspension_period: {
+              years: Number(formData.nonQualifyingSuspensionYears) || 0, // Ensure number type
+              months: Number(formData.nonQualifyingSuspensionMonths) || 0, // Explicitly ensure integer
+              days: Number(formData.nonQualifyingSuspensionDays) || 0, // Ensure number type
+            },
+            leave_on_loss_of_pay: {
+              years: Number(formData.nonQualifyingLOPYears) || 0, // Ensure number type
+              months: Number(formData.nonQualifyingLOPMonths) || 0, // Ensure number type
+              days: Number(formData.nonQualifyingLOPDays) || 0, // Ensure number type
+            }
+          },
+          net_qualifying_service: { // Send calculated values
+            years: calculatedValues.netQualifyingServiceYears,
+            months: calculatedValues.netQualifyingServiceMonths,
+            days: calculatedValues.netQualifyingServiceDays,
+          },
+          no_of_half_years: calculatedValues.numberOfHalfYears,
+        },
+        // Pension Calculation Section (Now always included as it's required)
+        pension_calculation: { // Send calculated values
+          pension_rs: calculatedValues.pensionAmount,
+          formula: `LPD × NO OF HALF YEARS / (2 × 60) (${formData.lastPayDrawn} × ${calculatedValues.numberOfHalfYears} / 120)`,
+          from: formData.dateRetirement || '', // Or dateOfDeath if applicable, send empty string if empty
+        },
+        // Conditionally include family_pension_details if at least the name is provided
+        family_pension_details: (formData.familyPensionerName || formData.familyPensionerDob || formData.familyPensionerDod || formData.familyPensionEnhancedFrom || formData.familyPensionEnhancedTo) ? {
+          family_pensioner_name: formData.familyPensionerName,
+          dob: formData.familyPensionerDob || '', // Send empty string if empty
+          add_years: Number(formData.familyPensionerAddYears) || 0, // Ensure number type
+          total_dob_calculated: formData.familyPensionerDob && formData.familyPensionerAddYears !== null && formData.familyPensionerAddYears !== undefined ?
+            formatDateToDisplay(new Date(parseYyyyMmDd(formData.familyPensionerDob).getFullYear() + formData.familyPensionerAddYears, parseYyyyMmDd(formData.familyPensionerDob).getMonth(), parseYyyyMmDd(formData.familyPensionerDob).getDate()))
+            : '', // Send empty string if empty
+          dod: formData.familyPensionerDod || '', // Send empty string if empty
+          enhanced_family_pension_rs: calculatedValues.enhancedFamilyPension,
+          from: formData.familyPensionEnhancedFrom || '', // Send empty string if empty
+          to: formData.familyPensionEnhancedTo || '', // Send empty string if empty
+          ordinary_family_pension_rs: calculatedValues.ordinaryFamilyPension,
+          ordinary_pension_from: formData.familyPensionEnhancedFrom || '', // Added this required field, assuming it's related
+          formula: `LPD × 30% (${formData.lastPayDrawn} × 0.30)`,
+        } : { // If no family pensioner data, send an empty object with required fields as empty strings/0
+            family_pensioner_name: '',
+            dob: '',
+            add_years: 0,
+            total_dob_calculated: '',
+            dod: '',
+            enhanced_family_pension_rs: 0,
+            from: '',
+            to: '',
+            ordinary_family_pension_rs: 0,
+            ordinary_pension_from: '',
+            formula: ''
+        },
+        // Include DCRG related values directly if the API expects them separately
+        dcrg_details: {
+          da_percentage: Number(formData.daPercentage) || 0,
+          da_amount: calculatedValues.daAmount,
+          gross: calculatedValues.dcrgGross,
+          recovery: Number(formData.recoveryAmount) || 0,
+          total: calculatedValues.dcrgGross, // Explicitly add 'total' from calculated gross
+          net: calculatedValues.netDcrg, // Explicitly add 'net' from calculated netDcrg
+        },
+        commutation_details: {
+          pension_rs: Number(formData.commutationPension) || 0,
+          one_third_pension_rs: Number(formData.commutationOneThirdPension) || 0,
+          other: formData.commutationOther,
+        }
+      };
+
+      console.log("Sending payload:", payload);
+
+      const response = await fetch(`${API_BASE_URL}/initiator/pension`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          // Add any necessary authorization headers here, e.g., 'Authorization': 'Bearer YOUR_TOKEN'
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        // Improved error message display to handle array of objects
+        if (errorData && Array.isArray(errorData.detail)) {
+          const errorMessages = errorData.detail.map(err => {
+            const field = err.loc && err.loc.length > 0 ? err.loc.join('.') : 'Unknown field';
+            return `${field}: ${err.msg}`;
+          }).join('\n'); // Join messages with newline for better readability
+          throw new Error(`Validation failed:\n${errorMessages}`);
+        } else {
+          // Fallback for non-array error details or generic errors
+          throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
+        }
+      }
+
+      const result = await response.json();
+      setMessage('Pension details submitted successfully!');
+      console.log('Submission successful:', result);
+      // Optionally, you might want to clear the form or load new data here
+      // clearForm();
+
+    } catch (err) {
+      console.error('Error submitting pension details:', err);
+      setError(`Submission failed: ${err.message}`);
+    } finally {
+      setLoading(false);
+    }
   };
 
   // Inline CSS for the app, including font and rounded corners, and responsive adjustments
@@ -589,6 +636,15 @@ function App() {
       <div className="container-fluid my-4">
         <h2 className="text-center mb-4 text-primary">PENSION CALCULATION SHEET</h2>
 
+        {/* Display loading, success, or error messages */}
+        {loading && <div className="alert alert-info text-center">Loading...</div>}
+        {message && <div className="alert alert-success text-center">{message}</div>}
+        {error && (
+          <div className="alert alert-danger text-start" style={{ whiteSpace: 'pre-wrap' }}>
+            {error}
+          </div>
+        )}
+
         {/* Municipal Pension Verification Section */}
         <div className="row mb-3 align-items-center">
           <div className="col-md-6">
@@ -654,11 +710,11 @@ function App() {
                     1. Municipality:
                   </label>
                   <div className="col-sm-8">
-                    <input
+                    <input // Changed from select to input
                       type="text"
                       className="form-control"
                       id="municipality"
-                      name="municipality"
+                      name="municipality" // Changed name back to municipality
                       value={formData.municipality}
                       onChange={handleChange}
                       placeholder="Enter Municipality"
@@ -1460,26 +1516,18 @@ function App() {
         {/* Action Buttons at the bottom right */}
         <div className="row mt-4">
           <div className="col-12 d-flex justify-content-end gap-3">
-        
-            <button
-              type="button"
-              className="btn btn-success"
-              onClick={() => {alert("Form Accepted Successfully!"); clearForm();}}
-            >
+            <button type="button" className="btn btn-success" disabled={loading}>
               Accept
             </button>
-            <button type="button" className="btn btn-primary" onClick={() => {alert("Form Submitted Successfully!"); clearForm();}}>
-              Submit
+            <button type="submit" className="btn btn-primary" onClick={handleSubmit} disabled={loading}>
+              {loading ? 'Submitting...' : 'Submit'}
             </button>
-            <button type="button" className="btn btn-secondary">
+            <button type="button" className="btn btn-secondary" disabled={loading}>
               Remarks
             </button>
-            <button type="button" className="btn btn-danger" onClick={clearForm}>
+            <button type="button" className="btn btn-danger" onClick={clearForm} disabled={loading}>
               Clear
             </button>
-            {/* <button type="button" className="btn btn-info text-white" onClick={loadSampleData}>
-              Load Sample Data
-            </button>*/}
           </div>
         </div>
       </div>
