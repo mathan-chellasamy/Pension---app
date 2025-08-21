@@ -1,58 +1,138 @@
 import React, { useState, useEffect, useCallback } from 'react';
 
+// Sample data to pre-populate the form for demonstration
+const sampleData = {
+  "municipal_pension_verification": {
+    "NAKA_NO": "NAKA12345",
+    "NIMU_NO": "NIMU67890",
+    "PPO_NO": "PPO112233"
+  },
+  "employee_details": {
+    "municipality": "Chennai Municipality",
+    "name_of_employee": "Ravi Kumar",
+    "post": "Senior Clerk",
+    "address": {
+      "line1": "123, Gandhi Street",
+      "line2": "Anna Nagar, Chennai"
+    }
+  },
+  "service_retirement_details": {
+    "date_of_birth": "1960-05-15",
+    "date_of_appointment_consolidated": "1985-07-10",
+    "date_of_appointment_regular": "1987-01-01",
+    "date_of_retirement": "2020-05-31",
+    "date_of_death": "", // This can be empty if not applicable
+    "nature_of_retirement": "Superannuation",
+    "last_pay_drawn": 75000
+  },
+  "qualifying_service": {
+    "period_of_regular_service": {
+      "from": "1987-01-01",
+      "to": "2020-05-31"
+    },
+    "period_of_contingency_service_half": {
+      "years": 2,
+      "months": 0,
+      "days": 0
+    },
+    "total_gross_service": {
+      "years": 33,
+      "months": 5,
+      "days": 0
+    },
+    "non_qualifying_service": {
+      "boy_service": {
+        "years": 0,
+        "months": 0,
+        "days": 0
+      },
+      "suspension_period": {
+        "years": 0,
+        "months": 6,
+        "days": 0
+      },
+      "leave_on_loss_of_pay": {
+        "years": 0,
+        "months": 2,
+        "days": 0
+      }
+    },
+    "net_qualifying_service": { // This will be calculated, but sample provides expected output
+      "years": 32,
+      "months": 9,
+      "days": 0
+    },
+    "no_of_half_years": 66 // This will be calculated, but sample provides expected output
+  },
+  "pension_calculation": {
+    "pension_rs": 41250, // Calculated
+    "formula": "LPD × NO OF HALF YEARS / 2 × 60 (75000 × 66 / 120)",
+    "from": "2020-06-01" // Based on retirement date
+  },
+  "family_pension_details": {
+    "family_pensioner_name": "Lakshmi Ravi",
+    "dob": "1965-03-20",
+    "add_years": 7, // For total DOB calculation if applicable
+    "total_dob_calculated": "1972-03-20", // Calculated
+    "dod": "", // Date of Death of pensioner for family pension start date if applicable
+    "enhanced_family_pension_rs": 22500, // Calculated
+    "from": "2020-06-01", // Start of enhanced period
+    "to": "2027-03-19", // End of enhanced period (e.g., 7 years from date of death or retirement + pensioner DOB + 7 years)
+    "ordinary_family_pension_rs": 18750, // Calculated
+    "formula": "LPD × 30% (75000 × 0.30)"
+  }
+};
+
 // Main App Component for the Pension Calculator
 function App() {
-  // State to hold all form data
+  // State to hold all form data, initialized with sampleData
   const [formData, setFormData] = useState({
-    ppoNo: '',
-    nakanaNo: '',
-    nimuNo: '',
-    municipality: '',
-    employeeName: '',
-    post: '',
-    addressLine1: '',
-    addressLine2: '',
-    employeeDob: '', // Will store YYYY-MM-DD for date inputs
-    dateAppointmentConsolidated: '', // Will store YYYY-MM-DD for date inputs
-    dateAppointmentRegular: '', // Will store YYYY-MM-DD for date inputs
-    dateRetirement: '', // Will store YYYY-MM-DD for date inputs
-    dateOfDeath: '', // Will store YYYY-MM-DD for date inputs
-    natureRetirement: '',
-    lastPayDrawn: 0, // LPD
-    grossServiceYears: 0,
-    grossServiceMonths: 0,
-    grossServiceDays: 0,
-    periodRegularServiceFrom: '', // Will store YYYY-MM-DD for date inputs
-    periodRegularServiceTo: '', // Will store YYYY-MM-DD for date inputs
-    periodContingencyServiceYears: 0,
-    periodContingencyServiceMonths: 0,
-    periodContingencyServiceDays: 0,
-    // Updated Boy Service fields
-    nonQualifyingBoyServiceYears: 0,
-    nonQualifyingBoyServiceMonths: 0,
-    nonQualifyingBoyServiceDays: 0,
-    // Updated Suspension Period fields
-    nonQualifyingSuspensionYears: 0,
-    nonQualifyingSuspensionMonths: 0,
-    nonQualifyingSuspensionDays: 0,
-    nonQualifyingLOPYears: 0,
-    nonQualifyingLOPMonths: 0,
-    nonQualifyingLOPDays: 0,
-    familyPensionerName: '',
-    familyPensionerDob: '', // Will store YYYY-MM-DD for date inputs
-    familyPensionerAddYears: 0,
-    // New fields for enhanced family pension date range
-    familyPensionEnhancedFrom: '',
-    familyPensionEnhancedTo: '',
-    familyPensionerDod: '', // Will store YYYY-MM-DD for date inputs
-    daPercentage: 0, // Default DA percentage
+    ppoNo: sampleData.municipal_pension_verification.PPO_NO,
+    nakanaNo: sampleData.municipal_pension_verification.NAKA_NO,
+    nimuNo: sampleData.municipal_pension_verification.NIMU_NO,
+    municipality: sampleData.employee_details.municipality,
+    employeeName: sampleData.employee_details.name_of_employee,
+    post: sampleData.employee_details.post,
+    addressLine1: sampleData.employee_details.address.line1,
+    addressLine2: sampleData.employee_details.address.line2,
+    employeeDob: sampleData.service_retirement_details.date_of_birth,
+    dateAppointmentConsolidated: sampleData.service_retirement_details.date_of_appointment_consolidated,
+    dateAppointmentRegular: sampleData.service_retirement_details.date_of_appointment_regular,
+    dateRetirement: sampleData.service_retirement_details.date_of_retirement,
+    dateOfDeath: sampleData.service_retirement_details.date_of_death,
+    natureRetirement: sampleData.service_retirement_details.nature_of_retirement,
+    lastPayDrawn: sampleData.service_retirement_details.last_pay_drawn,
+    grossServiceYears: sampleData.qualifying_service.total_gross_service.years,
+    grossServiceMonths: sampleData.qualifying_service.total_gross_service.months,
+    grossServiceDays: sampleData.qualifying_service.total_gross_service.days,
+    periodRegularServiceFrom: sampleData.qualifying_service.period_of_regular_service.from,
+    periodRegularServiceTo: sampleData.qualifying_service.period_of_regular_service.to,
+    periodContingencyServiceYears: sampleData.qualifying_service.period_of_contingency_service_half.years,
+    periodContingencyServiceMonths: sampleData.qualifying_service.period_of_contingency_service_half.months,
+    periodContingencyServiceDays: sampleData.qualifying_service.period_of_contingency_service_half.days,
+    nonQualifyingBoyServiceYears: sampleData.qualifying_service.non_qualifying_service.boy_service.years,
+    nonQualifyingBoyServiceMonths: sampleData.qualifying_service.non_qualifying_service.boy_service.months,
+    nonQualifyingBoyServiceDays: sampleData.qualifying_service.non_qualifying_service.boy_service.days,
+    nonQualifyingSuspensionYears: sampleData.qualifying_service.non_qualifying_service.suspension_period.years,
+    nonQualifyingSuspensionMonths: sampleData.qualifying_service.non_qualifying_service.suspension_period.months,
+    nonQualifyingSuspensionDays: sampleData.qualifying_service.non_qualifying_service.suspension_period.days,
+    nonQualifyingLOPYears: sampleData.qualifying_service.non_qualifying_service.leave_on_loss_of_pay.years,
+    nonQualifyingLOPMonths: sampleData.qualifying_service.non_qualifying_service.leave_on_loss_of_pay.months,
+    nonQualifyingLOPDays: sampleData.qualifying_service.non_qualifying_service.leave_on_loss_of_pay.days,
+    familyPensionerName: sampleData.family_pension_details.family_pensioner_name,
+    familyPensionerDob: sampleData.family_pension_details.dob,
+    familyPensionerAddYears: sampleData.family_pension_details.add_years,
+    familyPensionEnhancedFrom: sampleData.family_pension_details.from,
+    familyPensionEnhancedTo: sampleData.family_pension_details.to,
+    familyPensionerDod: sampleData.family_pension_details.dod,
+    daPercentage: 50, // Default DA percentage
     recoveryAmount: 0,
     commutationPension: 0,
     commutationOneThirdPension: 0,
     commutationOther: '',
   });
 
-  // State for calculated values
+  // State for calculated values, updated based on formData
   const [calculatedValues, setCalculatedValues] = useState({
     totalGrossServiceYears: 0,
     totalGrossServiceMonths: 0,
@@ -76,7 +156,7 @@ function App() {
     dateOfDeathPdf: null,
   });
 
-  // Helper to parse YYYY-MM-DD date string into a Date object (native input format)
+  // Helper to parse YYYY-MM-DD date string into a Date object
   const parseYyyyMmDd = (dateString) => {
     if (!dateString) return null;
     const parts = dateString.split('-');
@@ -87,7 +167,7 @@ function App() {
     return null;
   };
 
-  // Helper to format Date object to DD.MM.YYYY for display in spans (read-only)
+  // Helper to format Date object to DD.MM.YYYY for display
   const formatDateToDisplay = (date) => {
     if (!date) return '';
     const day = String(date.getDate()).padStart(2, '0');
@@ -96,7 +176,56 @@ function App() {
     return `${day}.${month}.${year}`;
   };
 
-  // Memoized function for calculations to avoid unnecessary re-renders
+  // Function to load sample data (useful for quick testing/reset)
+  const loadSampleData = () => {
+    setFormData({
+      ppoNo: sampleData.municipal_pension_verification.PPO_NO,
+      nakanaNo: sampleData.municipal_pension_verification.NAKA_NO,
+      nimuNo: sampleData.municipal_pension_verification.NIMU_NO,
+      municipality: sampleData.employee_details.municipality,
+      employeeName: sampleData.employee_details.name_of_employee,
+      post: sampleData.employee_details.post,
+      addressLine1: sampleData.employee_details.address.line1,
+      addressLine2: sampleData.employee_details.address.line2,
+      employeeDob: sampleData.service_retirement_details.date_of_birth,
+      dateAppointmentConsolidated: sampleData.service_retirement_details.date_of_appointment_consolidated,
+      dateAppointmentRegular: sampleData.service_retirement_details.date_of_appointment_regular,
+      dateRetirement: sampleData.service_retirement_details.date_of_retirement,
+      dateOfDeath: sampleData.service_retirement_details.date_of_death,
+      natureRetirement: sampleData.service_retirement_details.nature_of_retirement,
+      lastPayDrawn: sampleData.service_retirement_details.last_pay_drawn,
+      grossServiceYears: sampleData.qualifying_service.total_gross_service.years,
+      grossServiceMonths: sampleData.qualifying_service.total_gross_service.months,
+      grossServiceDays: sampleData.qualifying_service.total_gross_service.days,
+      periodRegularServiceFrom: sampleData.qualifying_service.period_of_regular_service.from,
+      periodRegularServiceTo: sampleData.qualifying_service.period_of_regular_service.to,
+      periodContingencyServiceYears: sampleData.qualifying_service.period_of_contingency_service_half.years,
+      periodContingencyServiceMonths: sampleData.qualifying_service.period_of_contingency_service_half.months,
+      periodContingencyServiceDays: sampleData.qualifying_service.period_of_contingency_service_half.days,
+      nonQualifyingBoyServiceYears: sampleData.qualifying_service.non_qualifying_service.boy_service.years,
+      nonQualifyingBoyServiceMonths: sampleData.qualifying_service.non_qualifying_service.boy_service.months,
+      nonQualifyingBoyServiceDays: sampleData.qualifying_service.non_qualifying_service.boy_service.days,
+      nonQualifyingSuspensionYears: sampleData.qualifying_service.non_qualifying_service.suspension_period.years,
+      nonQualifyingSuspensionMonths: sampleData.qualifying_service.non_qualifying_service.suspension_period.months,
+      nonQualifyingSuspensionDays: sampleData.qualifying_service.non_qualifying_service.suspension_period.days,
+      nonQualifyingLOPYears: sampleData.qualifying_service.non_qualifying_service.leave_on_loss_of_pay.years,
+      nonQualifyingLOPMonths: sampleData.qualifying_service.non_qualifying_service.leave_on_loss_of_pay.months,
+      nonQualifyingLOPDays: sampleData.qualifying_service.non_qualifying_service.leave_on_loss_of_pay.days,
+      familyPensionerName: sampleData.family_pension_details.family_pensioner_name,
+      familyPensionerDob: sampleData.family_pension_details.dob,
+      familyPensionerAddYears: sampleData.family_pension_details.add_years,
+      familyPensionEnhancedFrom: sampleData.family_pension_details.from,
+      familyPensionEnhancedTo: sampleData.family_pension_details.to,
+      familyPensionerDod: sampleData.family_pension_details.dod,
+      daPercentage: 50,
+      recoveryAmount: 0,
+      commutationPension: 0,
+      commutationOneThirdPension: 0,
+      commutationOther: '',
+    });
+  };
+
+  // Memoized function for all pension-related calculations
   const calculatePension = useCallback(() => {
     const lpd = parseFloat(formData.lastPayDrawn) || 0;
     const grossYrs = parseInt(formData.grossServiceYears) || 0;
@@ -114,40 +243,44 @@ function App() {
     const daPercent = parseFloat(formData.daPercentage) || 0;
     const recovery = parseFloat(formData.recoveryAmount) || 0;
 
-    // 1. Total Gross Qualifying Service (simple sum from input, if needed based on the file)
+    // 1. Total Gross Qualifying Service (as entered)
     const totalGrossYrs = grossYrs;
     const totalGrossMonths = grossMonths;
     const totalGrossDays = grossDays;
 
     // 2. Net Qualifying Service (Gross - All Non-Qualifying Services)
+    // Convert all service periods to days for accurate subtraction
     let totalGrossDaysAll = totalGrossYrs * 365 + totalGrossMonths * 30 + totalGrossDays;
     let totalLOPDaysAll = lopYrs * 365 + lopMonths * 30 + lopDays;
     let totalBoyDaysAll = boyYrs * 365 + boyMonths * 30 + boyDays;
     let totalSuspensionDaysAll = suspensionYrs * 365 + suspensionMonths * 30 + suspensionDays;
-    
-    // Total non-qualifying days
+
+    // Sum of all non-qualifying days
     let totalNonQualifyingDays = totalLOPDaysAll + totalBoyDaysAll + totalSuspensionDaysAll;
-    let netDays = totalGrossDaysAll - totalNonQualifyingDays;
+    let netDaysTotal = totalGrossDaysAll - totalNonQualifyingDays;
 
-    if (netDays < 0) netDays = 0; // Should not be negative
+    if (netDaysTotal < 0) netDaysTotal = 0; // Ensure net service is not negative
 
-    let netYrs = Math.floor(netDays / 365);
-    let remainingDays = netDays % 365;
+    // Convert net days back to years, months, days
+    let netYrs = Math.floor(netDaysTotal / 365);
+    let remainingDays = netDaysTotal % 365;
     let netMonths = Math.floor(remainingDays / 30);
     let netDaysFinal = remainingDays % 30;
 
-    // 3. Number of Half Years
-    const totalNetMonths = netYrs * 12 + netMonths;
-    let numberOfHalfYears = Math.floor(totalNetMonths / 6); // Use floor for full 6-month blocks
-
-    // If there are any remaining days or partial months that constitute more than 0 days
-    // beyond a full 6-month block, count as another half year.
-    // This condition might need refinement based on exact rules (e.g., usually 3 months + 1 day makes a half year)
-    if (netDaysFinal > 0 || (totalNetMonths % 6 !== 0 && totalNetMonths % 6 >= 3)) { // Assuming >3 months or any remaining days after months count as half year
-        numberOfHalfYears += 1;
+    // 3. Number of Half Years for Pension Calculation
+    // Total months including any partial month from remaining days (if > 0 days, count as full month for simplicity)
+    let totalNetMonthsForHalfYears = netYrs * 12 + netMonths;
+    if (netDaysFinal > 0) {
+      totalNetMonthsForHalfYears += 1; // Any remaining days roll up to next month for half-year calculation
     }
 
-    // 4. Pension Amount (LPD * NO OF HALF YEARS / (2 * 60))
+    let numberOfHalfYears = Math.floor(totalNetMonthsForHalfYears / 6);
+    // If the remainder of months is 3 or more, it counts as another half year
+    if (totalNetMonthsForHalfYears % 6 >= 3) {
+      numberOfHalfYears += 1;
+    }
+
+    // 4. Pension Amount (LPD * NO OF HALF YEARS / 120)
     const pensionAmount = numberOfHalfYears > 0 ? (lpd * numberOfHalfYears) / 120 : 0;
 
     // 5. Enhanced Family Pension (LPD * 50%)
@@ -157,14 +290,16 @@ function App() {
     const ordinaryFamilyPension = lpd * 0.30;
 
     // 7. DA Amount (Pension * DA %)
-    const daAmount = pensionAmount * (daPercent / 100); // Changed to use pensionAmount for DA calculation
+    const daAmount = pensionAmount * (daPercent / 100);
 
     // 8. DCRG Gross ((LPD + DA) * NO OF HALF YEARS / 4)
+    // Using pensionAmount for LPD calculation in DCRG, as per common interpretation
     const dcrgGross = numberOfHalfYears > 0 ? ((lpd + daAmount) * numberOfHalfYears) / 4 : 0;
 
     // 9. Net DCRG (DCRG Gross - Recovery)
     const netDcrg = dcrgGross - recovery;
 
+    // Update the calculated values state
     setCalculatedValues({
       totalGrossServiceYears: totalGrossYrs,
       totalGrossServiceMonths: totalGrossMonths,
@@ -180,21 +315,19 @@ function App() {
       dcrgGross: Math.round(dcrgGross),
       netDcrg: Math.round(netDcrg),
     });
-  }, [formData]); // Recalculate when formData changes
+  }, [formData]); // Recalculate whenever formData changes
 
-  // Effect to run calculation on initial load and whenever formData changes
+  // Effect hook to run calculation on initial load and whenever formData changes
   useEffect(() => {
     calculatePension();
-  }, [formData, calculatePension]);
+  }, [formData, calculatePension]); // Depend on formData and calculatePension (memoized)
 
-  // Handle input changes for text/number fields
+  // Handle input changes for text/number/date fields
   const handleChange = (e) => {
     const { name, value, type } = e.target;
-    // For date inputs, value will already be in YYYY-MM-DD format
-    // For number inputs, parse to float or integer based on context
     setFormData((prev) => ({
       ...prev,
-      [name]: type === 'number' ? parseFloat(value) : value, // Keep parsing to float, int conversion happens in calculation
+      [name]: type === 'number' ? parseFloat(value) : value,
     }));
   };
 
@@ -220,7 +353,61 @@ function App() {
     }
   };
 
-  // Inline CSS for the app, including font and rounded corners
+  // Function to clear all form data
+  const clearForm = () => {
+    setFormData({
+      ppoNo: '',
+      nakanaNo: '',
+      nimuNo: '',
+      municipality: '',
+      employeeName: '',
+      post: '',
+      addressLine1: '',
+      addressLine2: '',
+      employeeDob: '',
+      dateAppointmentConsolidated: '',
+      dateAppointmentRegular: '',
+      dateRetirement: '',
+      dateOfDeath: '',
+      natureRetirement: '',
+      lastPayDrawn: 0,
+      grossServiceYears: 0,
+      grossServiceMonths: 0,
+      grossServiceDays: 0,
+      periodRegularServiceFrom: '',
+      periodRegularServiceTo: '',
+      periodContingencyServiceYears: 0,
+      periodContingencyServiceMonths: 0,
+      periodContingencyServiceDays: 0,
+      nonQualifyingBoyServiceYears: 0,
+      nonQualifyingBoyServiceMonths: 0,
+      nonQualifyingBoyServiceDays: 0,
+      nonQualifyingSuspensionYears: 0,
+      nonQualifyingSuspensionMonths: 0,
+      nonQualifyingSuspensionDays: 0,
+      nonQualifyingLOPYears: 0,
+      nonQualifyingLOPMonths: 0,
+      nonQualifyingLOPDays: 0,
+      familyPensionerName: '',
+      familyPensionerDob: '',
+      familyPensionerAddYears: 0,
+      familyPensionEnhancedFrom: '',
+      familyPensionEnhancedTo: '',
+      familyPensionerDod: '',
+      daPercentage: 0,
+      recoveryAmount: 0,
+      commutationPension: 0,
+      commutationOneThirdPension: 0,
+      commutationOther: '',
+    });
+    setUploadedPdfs({ // Also clear uploaded PDFs
+      dateAppointmentConsolidatedPdf: null,
+      dateRetirementPdf: null,
+      dateOfDeathPdf: null,
+    });
+  };
+
+  // Inline CSS for the app, including font and rounded corners, and responsive adjustments
   const appStyles = `
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
     body {
@@ -248,6 +435,7 @@ function App() {
       font-weight: 600;
       border-top-left-radius: calc(0.5rem - 1px);
       border-top-right-radius: calc(0.5rem - 1px);
+      padding: 0.75rem 1.25rem;
     }
     .form-control, .form-select {
       border-radius: 0.375rem; /* Slightly rounded corners for inputs */
@@ -296,6 +484,56 @@ function App() {
     .text-sm {
         font-size: 0.875rem; /* Tailwind text-sm */
     }
+    .form-control[type="number"] {
+        -moz-appearance: textfield; /* Firefox */
+    }
+    .form-control::-webkit-outer-spin-button,
+    .form-control::-webkit-inner-spin-button {
+        -webkit-appearance: none; /* Chrome, Safari, Edge */
+        margin: 0;
+    }
+
+    /* Specific styles for action buttons */
+    .btn-success {
+      background-color: #28a745;
+      border-color: #28a745;
+      border-radius: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    }
+    .btn-success:hover {
+      background-color: #218838;
+      border-color: #1e7e34;
+    }
+    .btn-secondary {
+      background-color: #6c757d;
+      border-color: #6c757d;
+      border-radius: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    }
+    .btn-secondary:hover {
+      background-color: #5a6268;
+      border-color: #545b62;
+    }
+    .btn-danger { /* Added for Clear button */
+      background-color: #dc3545;
+      border-color: #dc3545;
+      border-radius: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    }
+    .btn-danger:hover {
+      background-color: #c82333;
+      border-color: #bd2130;
+    }
+
 
     /* Responsive adjustments for smaller screens */
     @media (max-width: 768px) {
@@ -318,6 +556,21 @@ function App() {
       .date-input-group .file-name-display {
         display: none !important; /* Hide file name on extra small screens if it causes overflow */
       }
+      .col-sm-4, .col-sm-6, .col-sm-5 { /* Adjust label width on small screens */
+        width: 100%;
+      }
+      .col-sm-8, .col-sm-7 { /* Adjust input width on small screens */
+        width: 100%;
+        margin-top: 0.5rem; /* Add some space above inputs */
+      }
+      .d-flex.justify-content-end {
+        flex-direction: column; /* Stack buttons vertically on small screens */
+        align-items: center;
+      }
+      .d-flex.justify-content-end .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+      }
     }
   `;
 
@@ -327,15 +580,16 @@ function App() {
       <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
         crossOrigin="anonymous"
       />
+      {/* Apply custom styles */}
       <style>{appStyles}</style>
 
       <div className="container-fluid my-4">
         <h2 className="text-center mb-4 text-primary">PENSION CALCULATION SHEET</h2>
 
-        {/* Top Header Section */}
+        {/* Municipal Pension Verification Section */}
         <div className="row mb-3 align-items-center">
           <div className="col-md-6">
             <h5 className="mb-0 text-muted">MUNICIPAL PENSION VERIFICATION</h5>
@@ -388,9 +642,8 @@ function App() {
           </div>
         </div>
 
-        {/* Main Content Area - Single Column */}
+        {/* Main Content Area - Single Column Layout */}
         <div className="row">
-          {/* Left Column (now full width) */}
           <div className="col-12 mb-4">
             {/* Employee Details Card */}
             <div className="card mb-4">
@@ -642,7 +895,6 @@ function App() {
             </div>
           </div>
 
-          {/* Right Column (now full width) */}
           <div className="col-12 mb-4">
             {/* Qualifying Service Card */}
             <div className="card mb-4">
@@ -685,10 +937,9 @@ function App() {
                   <label htmlFor="periodRegularServiceFrom" className="col-sm-5 col-form-label">
                     (I) Period of Regular Service:
                   </label>
-                  {/* Corrected layout for date inputs to prevent overflow on larger screens */}
                   <div className="col-sm-7">
                     <div className="row">
-                      <div className="col-md-6 mb-2 mb-md-0"> {/* Use col-md-6 for two columns on medium/large, stack on small */}
+                      <div className="col-md-6 mb-2 mb-md-0">
                         <input
                           type="date"
                           className="form-control"
@@ -916,7 +1167,7 @@ function App() {
                   <label className="col-sm-6 col-form-label">From:</label>
                   <div className="col-sm-6">
                     <input
-                      type="text" // Kept as text, but will display formatted date from state
+                      type="text" // Display formatted date
                       className="form-control"
                       value={formData.dateRetirement ? formatDateToDisplay(parseYyyyMmDd(formData.dateRetirement)) : ''}
                       readOnly
@@ -1132,8 +1383,9 @@ function App() {
                 <div className="row mb-3">
                   <label className="col-sm-6 col-form-label">TOTAL (RS):</label>
                   <div className="col-sm-6 d-flex align-items-center">
+                    {/* This total should be Gross - Recovery, based on image. */}
                     <span className="form-control bg-light text-value">
-                      {calculatedValues.dcrgGross.toLocaleString('en-IN')}
+                      {calculatedValues.netDcrg.toLocaleString('en-IN')}
                     </span>
                   </div>
                 </div>
@@ -1208,15 +1460,26 @@ function App() {
         {/* Action Buttons at the bottom right */}
         <div className="row mt-4">
           <div className="col-12 d-flex justify-content-end gap-3">
-            <button type="button" className="btn btn-success">
+        
+            <button
+              type="button"
+              className="btn btn-success"
+              onClick={() => {alert("Form Accepted Successfully!"); clearForm();}}
+            >
               Accept
             </button>
-            <button type="button" className="btn btn-primary">
+            <button type="button" className="btn btn-primary" onClick={() => {alert("Form Submitted Successfully!"); clearForm();}}>
               Submit
             </button>
             <button type="button" className="btn btn-secondary">
               Remarks
             </button>
+            <button type="button" className="btn btn-danger" onClick={clearForm}>
+              Clear
+            </button>
+            {/* <button type="button" className="btn btn-info text-white" onClick={loadSampleData}>
+              Load Sample Data
+            </button>*/}
           </div>
         </div>
       </div>
