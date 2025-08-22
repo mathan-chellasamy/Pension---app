@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import {Link} from 'react-router-dom'
 
 // Main App Component for the Pension Calculator
 function App() {
@@ -652,15 +653,15 @@ function App() {
           </div>
           {/* <div className="col-md-6 text-md-end">
             <div className="input-group">
-              <span className="input-group-text">PPO NO:</span>
-              <input
+              {/* <span className="input-group-text">PPO NO:</span> */}
+              {/* <input
                 type="text"
                 className="form-control"
                 name="ppoNo"
                 value={formData.ppoNo}
                 onChange={handleChange}
                 placeholder="Enter PPO No."
-              />
+              /> */}
             </div>
           </div> */}
         </div>
@@ -1531,6 +1532,7 @@ function App() {
           </div>
         </div>
       </div>
+      
     </>
   );
 }

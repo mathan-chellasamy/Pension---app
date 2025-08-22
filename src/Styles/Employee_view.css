@@ -1,0 +1,27 @@
+.form-employee{
+    display: flex;
+   align-items: center;
+    height: 150px;
+    width: 400px;
+    flex-direction: column;
+     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+.welcome{
+    font-size: 40px;
+    margin: 50px;
+    font-weight: bold;
+}
+/* .form-sector{
+    border:1px solid;
+   
+} */
+@media (max-width:768px) {
+    .welcome{
+        text-align: center;
+        font-size: 18px;
+    }
+}
+.form-label{
+    font-weight: bold;
+    margin-left:5px ;
+}

@@ -1,0 +1,57 @@
+/* .Signup-form{
+    height: 500px;
+    width: 450px;
+   border-radius: 10px;
+    box-shadow: 2px 3px 5px #102c31;
+    padding: 10px;
+}
+.signup-section{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.form-label{
+    color: rgb(54, 54, 212);
+}
+.Signin-forgot-section{
+    position: relative;
+
+}
+.signin-section{
+    position: absolute;
+    left: 0;
+
+}
+.forgot-section{
+    position: absolute;
+    right: 0;
+    text-decoration: none;
+} */
+ /* Ensure full screen center alignment */
+.signup-section {
+  background: #f5f8fa; /* light bg */
+  padding: 20px;
+}
+
+
+.Signup-form {
+  background: #fff;
+  border-radius: 12px;
+}
+
+
+.Signup-form .form-control {
+  padding: 10px;
+  border-radius: 8px;
+}
+
+
+@media (max-width: 576px) {
+  .Signup-form {
+    padding: 20px;
+  }
+  .signin-section,
+  .forgot-section {
+    font-size: 14px;
+  }
+}
