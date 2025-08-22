@@ -650,7 +650,7 @@ function App() {
           <div className="col-md-6">
             <h5 className="mb-0 text-muted">MUNICIPAL PENSION VERIFICATION</h5>
           </div>
-          <div className="col-md-6 text-md-end">
+          {/* <div className="col-md-6 text-md-end">
             <div className="input-group">
               <span className="input-group-text">PPO NO:</span>
               <input
@@ -662,7 +662,7 @@ function App() {
                 placeholder="Enter PPO No."
               />
             </div>
-          </div>
+          </div> */}
         </div>
 
         <div className="row mb-4 align-items-center">
@@ -1516,15 +1516,15 @@ function App() {
         {/* Action Buttons at the bottom right */}
         <div className="row mt-4">
           <div className="col-12 d-flex justify-content-end gap-3">
-            <button type="button" className="btn btn-success" disabled={loading}>
+            {/* <button type="button" className="btn btn-success" disabled={loading}>
               Accept
-            </button>
+            </button> */}
             <button type="submit" className="btn btn-primary" onClick={handleSubmit} disabled={loading}>
               {loading ? 'Submitting...' : 'Submit'}
             </button>
-            <button type="button" className="btn btn-secondary" disabled={loading}>
+            {/* <button type="button" className="btn btn-secondary" disabled={loading}>
               Remarks
-            </button>
+            </button> */}
             <button type="button" className="btn btn-danger" onClick={clearForm} disabled={loading}>
               Clear
             </button>
