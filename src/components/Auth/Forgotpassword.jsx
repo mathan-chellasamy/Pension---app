@@ -90,13 +90,13 @@ function Forgotpassword() {
                         <div className='modal-content'>
                             <div className='modal-header'>
                                 <h4 className='modal-title'></h4>
-                                <button className='btn-close' onClick={() => { setModalmodel(false); if (Modalmessage === "Email not Registered Please Sign up") { navigate('/Signup') } else if (Modalmessage === 'Password Updated successfully,Please login') { navigate('/login') } }}></button>
+                                {/* <button className='btn-close' onClick={() => { setModalmodel(false); if (Modalmessage === "Email not Registered Please Sign up") { navigate('/signup') } else if (Modalmessage === 'Password Updated successfully,Please login') { navigate('/') } }}></button> */}
                             </div>
                             <div className='modal-body'>
                                 <p>{Modalmessage}</p>
                             </div>
                             <div className='modal-footer'>
-                                <button className='btn btn-danger' onClick={() => { setModalmodel(false); if (Modalmessage === "Email not Registered Please Sign up") { navigate('/Signup') } else if (Modalmessage === 'Password Updated successfully,Please login') { navigate('/login') } }}>Close</button>
+                                <button className='btn btn-danger' onClick={() => { setModalmodel(false); if (Modalmessage === "Email not Registered Please Sign up") { navigate('/signup') } else if (Modalmessage === 'Password Updated successfully,Please login') { navigate('/') } }}>Close</button>
                             </div>
                         </div>
                     </div>
