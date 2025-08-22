@@ -343,15 +343,15 @@ function App() {
           </div>
           <div className="col-md-6 text-md-end">
             <div className="input-group">
-              <span className="input-group-text">PPO NO:</span>
-              <input
+              {/* <span className="input-group-text">PPO NO:</span> */}
+              {/* <input
                 type="text"
                 className="form-control"
                 name="ppoNo"
                 value={formData.ppoNo}
                 onChange={handleChange}
                 placeholder="Enter PPO No."
-              />
+              /> */}
             </div>
           </div>
         </div>
@@ -1215,9 +1215,9 @@ function App() {
             <button type="button" className="btn btn-primary">
               Submit
             </button>
-            <button type="button" className="btn btn-secondary">
+            {/* <button type="button" className="btn btn-secondary">
               Remarks
-            </button>
+            </button> */}
           </div>
         </div>
       </div>
