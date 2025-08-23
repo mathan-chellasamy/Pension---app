@@ -416,7 +416,7 @@ function App() {
 
       console.log("Sending payload:", payload);
 
-      const response = await fetch(`${API_BASE_URL}/initiator/pension`, {
+      const response = await fetch(`${API_BASE_URL}/pensioner/create`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -650,7 +650,7 @@ function App() {
           <div className="col-md-6">
             <h5 className="mb-0 text-muted">MUNICIPAL PENSION VERIFICATION</h5>
           </div>
-          {/* <div className="col-md-6 text-md-end">
+          {/*} <div className="col-md-6 text-md-end">
             <div className="input-group">
               <span className="input-group-text">PPO NO:</span>
               <input
@@ -665,38 +665,41 @@ function App() {
           </div> */}
         </div>
 
-        <div className="row mb-4 align-items-center">
-          <div className="col-md-6">
-            <div className="row">
-              <div className="col-12 mb-2">
-                <div className="input-group">
-                  <span className="input-group-text">NA.KA.NO:</span>
-                  <input
-                    type="text"
-                    className="form-control"
-                    name="nakanaNo"
-                    value={formData.nakanaNo}
-                    onChange={handleChange}
-                    placeholder="Enter NA.KA.NO"
-                  />
-                </div>
-              </div>
-              <div className="col-12">
-                <div className="input-group">
-                  <span className="input-group-text">NI.MU.NO:</span>
-                  <input
-                    type="text"
-                    className="form-control"
-                    name="nimuNo"
-                    value={formData.nimuNo}
-                    onChange={handleChange}
-                    placeholder="Enter NI.MU.NO"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
+       <div className="row mb-4 align-items-center">
+  <div className="col-md-12">
+    <div className="row">
+      {/* NA.KA.NO */}
+      <div className="col-md-4 mb-2">
+        <div className="input-group">
+          <span className="input-group-text">NA.KA.NO:</span>
+          <input
+            type="text"
+            className="form-control"
+            name="nakanaNo"
+            value={formData.nakanaNo}
+            onChange={handleChange}
+            placeholder="Enter NA.KA.NO"
+          />
         </div>
+      </div>
+
+      {/* NI.MU.NO */}
+      <div className="col-md-4 mb-2">
+        <div className="input-group">
+          <span className="input-group-text">NI.MU.NO:</span>
+          <input
+            type="text"
+            className="form-control"
+            name="nimuNo"
+            value={formData.nimuNo}
+            onChange={handleChange}
+            placeholder="Enter NI.MU.NO"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
         {/* Main Content Area - Single Column Layout */}
         <div className="row">
@@ -709,7 +712,7 @@ function App() {
                   <label htmlFor="municipality" className="col-sm-4 col-form-label">
                     1. Municipality:
                   </label>
-                  <div className="col-sm-8">
+                  <div className="col-sm-3">
                     <input // Changed from select to input
                       type="text"
                       className="form-control"
@@ -725,7 +728,7 @@ function App() {
                   <label htmlFor="employeeName" className="col-sm-4 col-form-label">
                     2. Name of Employee:
                   </label>
-                  <div className="col-sm-8">
+                  <div className="col-sm-3">
                     <input
                       type="text"
                       className="form-control"
@@ -741,7 +744,7 @@ function App() {
                   <label htmlFor="post" className="col-sm-4 col-form-label">
                     3. Post:
                   </label>
-                  <div className="col-sm-8">
+                  <div className="col-sm-3">
                     <input
                       type="text"
                       className="form-control"
@@ -757,7 +760,7 @@ function App() {
                   <label htmlFor="addressLine1" className="col-sm-4 col-form-label">
                     4. Address:
                   </label>
-                  <div className="col-sm-8">
+                  <div className="col-sm-5">
                     <input
                       type="text"
                       className="form-control mb-2"
@@ -789,7 +792,7 @@ function App() {
                   <label htmlFor="employeeDob" className="col-sm-6 col-form-label">
                     5. Date of Birth:
                   </label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <input
                       type="date"
                       className="form-control"
@@ -804,7 +807,7 @@ function App() {
                   <label htmlFor="dateAppointmentConsolidated" className="col-sm-6 col-form-label">
                     6. Date of Appointment (Consolidated):
                   </label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <div className="d-flex align-items-center date-input-group">
                       <input
                         type="date"
@@ -838,7 +841,7 @@ function App() {
                   <label htmlFor="dateAppointmentRegular" className="col-sm-6 col-form-label">
                     7. Date of Appointment (Regular Time Scale):
                   </label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <input
                       type="date"
                       className="form-control"
@@ -853,7 +856,7 @@ function App() {
                   <label htmlFor="dateRetirement" className="col-sm-6 col-form-label">
                     8. Date of Retirement:
                   </label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <div className="d-flex align-items-center date-input-group">
                       <input
                         type="date"
@@ -886,7 +889,7 @@ function App() {
                   <label htmlFor="dateOfDeath" className="col-sm-6 col-form-label">
                     8B. Date of Death:
                   </label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <div className="d-flex align-items-center date-input-group">
                       <input
                         type="date"
@@ -919,7 +922,7 @@ function App() {
                   <label htmlFor="natureRetirement" className="col-sm-6 col-form-label">
                     9. Nature of Retirement:
                   </label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <input
                       type="text"
                       className="form-control"
@@ -935,7 +938,7 @@ function App() {
                   <label htmlFor="lastPayDrawn" className="col-sm-6 col-form-label">
                     10. Last Pay Drawn Rs.:
                   </label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <input
                       type="number"
                       className="form-control"
@@ -958,7 +961,7 @@ function App() {
               <div className="card-body">
                 <div className="row mb-3 align-items-center">
                   <label className="col-sm-5 col-form-label">Gross Qualifying Service:</label>
-                  <div className="col-sm-7 d-flex">
+                  <div className="col-sm-5 d-flex">
                     <input
                       type="number"
                       className="form-control me-1"
@@ -995,7 +998,7 @@ function App() {
                   </label>
                   <div className="col-sm-7">
                     <div className="row">
-                      <div className="col-md-6 mb-2 mb-md-0">
+                      <div className="col-md-4 mb-2 mb-md-0">
                         <input
                           type="date"
                           className="form-control"
@@ -1005,7 +1008,7 @@ function App() {
                           onChange={handleChange}
                         />
                       </div>
-                      <div className="col-md-6">
+                      <div className="col-md-4">
                         <input
                           type="date"
                           className="form-control"
@@ -1022,7 +1025,7 @@ function App() {
                   <label htmlFor="periodContingencyServiceYears" className="col-sm-5 col-form-label">
                     (II) Period of Contingency Service (Half):
                   </label>
-                  <div className="col-sm-7 d-flex">
+                  <div className="col-sm-3 d-flex">
                     <input
                       type="number"
                       className="form-control me-1"
@@ -1053,7 +1056,7 @@ function App() {
 
                 <div className="row mb-3">
                   <label className="col-sm-5 col-form-label">TOTAL GROSS QUALIFYING SERVICE:</label>
-                  <div className="col-sm-7 d-flex align-items-center">
+                  <div className="col-sm-4 d-flex align-items-center">
                     <span className="form-control bg-light text-value me-1">
                       {calculatedValues.totalGrossServiceYears} YRS
                     </span>
@@ -1073,7 +1076,7 @@ function App() {
                   <label htmlFor="nonQualifyingBoyServiceYears" className="col-sm-5 col-form-label">
                     1) Boy Service:
                   </label>
-                  <div className="col-sm-7 d-flex">
+                  <div className="col-sm-5 d-flex">
                     <input
                       type="number"
                       className="form-control me-1"
@@ -1107,7 +1110,7 @@ function App() {
                   <label htmlFor="nonQualifyingSuspensionYears" className="col-sm-5 col-form-label">
                     2) Suspension Period:
                   </label>
-                  <div className="col-sm-7 d-flex">
+                  <div className="col-sm-5 d-flex">
                     <input
                       type="number"
                       className="form-control me-1"
@@ -1141,7 +1144,7 @@ function App() {
                   <label htmlFor="nonQualifyingLOPYears" className="col-sm-5 col-form-label">
                     3) Leave on Loss of Pay (as per proposal):
                   </label>
-                  <div className="col-sm-7 d-flex">
+                  <div className="col-sm-5 d-flex">
                     <input
                       type="number"
                       className="form-control me-1"
@@ -1174,7 +1177,7 @@ function App() {
 
                 <div className="row mb-3">
                   <label className="col-sm-5 col-form-label">NET QUALIFYING SERVICE:</label>
-                  <div className="col-sm-7 d-flex align-items-center">
+                  <div className="col-sm-4 d-flex align-items-center">
                     <span className="form-control bg-light text-value me-1">
                       {calculatedValues.netQualifyingServiceYears} YRS
                     </span>
@@ -1189,7 +1192,7 @@ function App() {
 
                 <div className="row mb-3">
                   <label className="col-sm-5 col-form-label">NO OF HALF YEARS:</label>
-                  <div className="col-sm-7">
+                  <div className="col-sm-1">
                     <span className="form-control bg-light text-value">
                       {calculatedValues.numberOfHalfYears} HY
                     </span>
@@ -1204,7 +1207,7 @@ function App() {
               <div className="card-body">
                 <div className="row mb-3 align-items-center">
                   <label className="col-sm-6 col-form-label">PENSION (RS):</label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <span className="form-control bg-light text-value">
                       {calculatedValues.pensionAmount.toLocaleString('en-IN')}
                     </span>
@@ -1221,7 +1224,7 @@ function App() {
                 </div>
                 <div className="row mb-3 align-items-center">
                   <label className="col-sm-6 col-form-label">From:</label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <input
                       type="text" // Display formatted date
                       className="form-control"
@@ -1243,7 +1246,7 @@ function App() {
                   <label htmlFor="familyPensionerName" className="col-sm-6 col-form-label">
                     Name of the Family Pensioner:
                   </label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-3">
                     <input
                       type="text"
                       className="form-control"
@@ -1257,7 +1260,7 @@ function App() {
                 </div>
                 <div className="row mb-3 align-items-center">
                   <label className="col-sm-6 col-form-label">DOB:</label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <input
                       type="date"
                       className="form-control"
@@ -1269,7 +1272,7 @@ function App() {
                 </div>
                 <div className="row mb-3 align-items-center">
                   <label className="col-sm-6 col-form-label">ADD (Years):</label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <input
                       type="number"
                       className="form-control"
@@ -1282,7 +1285,7 @@ function App() {
                 </div>
                 <div className="row mb-3 align-items-center">
                   <label className="col-sm-6 col-form-label">TOTAL DOB (Calculated):</label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <span className="form-control bg-light text-value">
                       {formData.familyPensionerDob && formData.familyPensionerAddYears !== null && formData.familyPensionerAddYears !== undefined ?
                         formatDateToDisplay(new Date(parseYyyyMmDd(formData.familyPensionerDob).getFullYear() + formData.familyPensionerAddYears, parseYyyyMmDd(formData.familyPensionerDob).getMonth(), parseYyyyMmDd(formData.familyPensionerDob).getDate()))
@@ -1292,7 +1295,7 @@ function App() {
                 </div>
                 <div className="row mb-3 align-items-center">
                   <label className="col-sm-6 col-form-label">DOD:</label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <input
                       type="date"
                       className="form-control"
@@ -1307,7 +1310,7 @@ function App() {
 
                 <div className="row mb-3 align-items-center">
                   <label className="col-sm-6 col-form-label">ENHANCED FAMILY PENSION (RS):</label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <span className="form-control bg-light text-value">
                       {calculatedValues.enhancedFamilyPension.toLocaleString('en-IN')}
                     </span>
@@ -1317,7 +1320,7 @@ function App() {
                   <label htmlFor="familyPensionEnhancedFrom" className="col-sm-6 col-form-label">
                     FROM:
                   </label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <input
                       type="date"
                       className="form-control"
@@ -1332,7 +1335,7 @@ function App() {
                   <label htmlFor="familyPensionEnhancedTo" className="col-sm-6 col-form-label">
                     TO:
                   </label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <input
                       type="date"
                       className="form-control"
@@ -1346,7 +1349,7 @@ function App() {
 
                 <div className="row mb-3 align-items-center">
                   <label className="col-sm-6 col-form-label">ORDINARY FAMILY PENSION (RS):</label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <span className="form-control bg-light text-value">
                       {calculatedValues.ordinaryFamilyPension.toLocaleString('en-IN')}
                     </span>
@@ -1366,7 +1369,7 @@ function App() {
               <div className="card-body">
                 <div className="row mb-3">
                   <label className="col-sm-6 col-form-label">DOR/DOD:</label>
-                  <div className="col-sm-6 d-flex align-items-center">
+                  <div className="col-sm-2 d-flex align-items-center">
                     <span className="form-control bg-light text-value">
                       {formData.dateOfDeath || formData.dateRetirement ? formatDateToDisplay(parseYyyyMmDd(formData.dateOfDeath || formData.dateRetirement)) : 'N/A'}
                     </span>
@@ -1374,7 +1377,7 @@ function App() {
                 </div>
                 <div className="row mb-3">
                   <label className="col-sm-6 col-form-label">(LPD+DA)*NO OF HALF YEARS/4:</label>
-                  <div className="col-sm-6 d-flex align-items-center">
+                  <div className="col-sm-2 d-flex align-items-center">
                     <span className="form-control bg-light text-value">
                       {calculatedValues.dcrgGross.toLocaleString('en-IN')}
                     </span>
@@ -1382,7 +1385,7 @@ function App() {
                 </div>
                 <div className="row mb-3">
                   <label className="col-sm-6 col-form-label">LPD:</label>
-                  <div className="col-sm-6 d-flex align-items-center">
+                  <div className="col-sm-2 d-flex align-items-center">
                     <span className="form-control bg-light text-value">
                       {formData.lastPayDrawn.toLocaleString('en-IN')}
                     </span>
@@ -1392,7 +1395,7 @@ function App() {
                   <label htmlFor="daPercentage" className="col-sm-6 col-form-label">
                     DA %:
                   </label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <input
                       type="number"
                       className="form-control"
@@ -1406,7 +1409,7 @@ function App() {
                 </div>
                 <div className="row mb-3">
                   <label className="col-sm-6 col-form-label">DA (RS):</label>
-                  <div className="col-sm-6 d-flex align-items-center">
+                  <div className="col-sm-2 d-flex align-items-center">
                     <span className="form-control bg-light text-value">
                       {calculatedValues.daAmount.toLocaleString('en-IN')}
                     </span>
@@ -1414,7 +1417,7 @@ function App() {
                 </div>
                 <div className="row mb-3">
                   <label className="col-sm-6 col-form-label">GROSS (RS):</label>
-                  <div className="col-sm-6 d-flex align-items-center">
+                  <div className="col-sm-2 d-flex align-items-center">
                     <span className="form-control bg-light text-value">
                       {calculatedValues.dcrgGross.toLocaleString('en-IN')}
                     </span>
@@ -1424,7 +1427,7 @@ function App() {
                   <label htmlFor="recoveryAmount" className="col-sm-6 col-form-label">
                     RECOVERY (RS):
                   </label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <input
                       type="number"
                       className="form-control"
@@ -1438,7 +1441,7 @@ function App() {
                 </div>
                 <div className="row mb-3">
                   <label className="col-sm-6 col-form-label">TOTAL (RS):</label>
-                  <div className="col-sm-6 d-flex align-items-center">
+                  <div className="col-sm-2 d-flex align-items-center">
                     {/* This total should be Gross - Recovery, based on image. */}
                     <span className="form-control bg-light text-value">
                       {calculatedValues.netDcrg.toLocaleString('en-IN')}
@@ -1447,7 +1450,7 @@ function App() {
                 </div>
                 <div className="row mb-3">
                   <label className="col-sm-6 col-form-label">NET DCRG (RS):</label>
-                  <div className="col-sm-6 d-flex align-items-center">
+                  <div className="col-sm-2 d-flex align-items-center">
                     <span className="form-control bg-light text-value">
                       {calculatedValues.netDcrg.toLocaleString('en-IN')}
                     </span>
@@ -1457,14 +1460,14 @@ function App() {
             </div>
 
             {/* Commutation Card (Re-numbered to 15) */}
-            <div className="card mb-4">
+             {/*<div className="card mb-4">
               <div className="card-header">15. COMMUTATION</div>
               <div className="card-body">
                 <div className="row mb-3">
                   <label htmlFor="commutationPension" className="col-sm-6 col-form-label">
                     1) PENSION (RS):
                   </label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <input
                       type="number"
                       className="form-control"
@@ -1480,7 +1483,7 @@ function App() {
                   <label htmlFor="commutationOneThirdPension" className="col-sm-6 col-form-label">
                     2) 1/3 PENSION (RS):
                   </label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-2">
                     <input
                       type="number"
                       className="form-control"
@@ -1496,7 +1499,7 @@ function App() {
                   <label htmlFor="commutationOther" className="col-sm-6 col-form-label">
                     3) Other:
                   </label>
-                  <div className="col-sm-6">
+                  <div className="col-sm-4">
                     <input
                       type="text"
                       className="form-control"
@@ -1511,26 +1514,28 @@ function App() {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
 
         {/* Action Buttons at the bottom right */}
         <div className="row mt-4">
-          <div className="col-12 d-flex justify-content-end gap-3">
-            {/* <button type="button" className="btn btn-success" disabled={loading}>
+           <div className="col-12 d-flex justify-content-end gap-3">
+             {/*<button type="button" className="btn btn-success" disabled={loading}>
               Accept
-            </button> */}
+            </button>  */}
             <button type="submit" className="btn btn-primary" onClick={handleSubmit} disabled={loading}>
               {loading ? 'Submitting...' : 'Submit'}
             </button>
-            {/* <button type="button" className="btn btn-secondary" disabled={loading}>
-              Remarks
-            </button> */}
-            <button type="button" className="btn btn-danger" onClick={clearForm} disabled={loading}>
+             <button type="button" className="btn btn-secondary" disabled={loading}>
+              Save as draft
+            </button> 
+             {/*<button type="button" className="btn btn-danger" onClick={clearForm} disabled={loading}>
               Clear
-            </button>
-          </div>
+            </button>*/}
+          </div> 
         </div>
       </div>
+      </div>
+       </div>
     </>
   );
 }
