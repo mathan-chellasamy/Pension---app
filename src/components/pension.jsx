@@ -148,7 +148,7 @@ function App() {
     if (netDaysFinal > 0) {
       totalNetMonthsForHalfYears += 1; // Any remaining days roll up to next month for half-year calculation
     }
-    
+
     let numberOfHalfYears = Math.floor(totalNetMonthsForHalfYears / 6);
     // If the remainder of months is 3 or more, it counts as another half year
     if (totalNetMonthsForHalfYears % 6 >= 3) {
@@ -231,60 +231,60 @@ function App() {
   };
 
   // Function to clear all form data
- const clearForm = () => {
-  setFormData({
-    ppoNo: '',
-    nakanaNo: '',
-    nimuNo: '',
-    municipality: '',
-    employeeName: '',
-    post: '',
-    addressLine1: '',
-    addressLine2: '',
-    employeeDob: '',
-    dateAppointmentConsolidated: '',
-    dateAppointmentRegular: '',
-    dateRetirement: '',
-    dateOfDeath: '',
-    natureRetirement: '',
-    lastPayDrawn: 0,
-    grossServiceYears: 0,
-    grossServiceMonths: 0,
-    grossServiceDays: 0,
-    periodRegularServiceFrom: '',
-    periodRegularServiceTo: '',
-    periodContingencyServiceYears: 0,
-    periodContingencyServiceMonths: 0,
-    periodContingencyServiceDays: 0,
-    nonQualifyingBoyServiceYears: 0,
-    nonQualifyingBoyServiceMonths: 0,
-    nonQualifyingBoyServiceDays: 0,
-    nonQualifyingSuspensionYears: 0,
-    nonQualifyingSuspensionMonths: 0,
-    nonQualifyingSuspensionDays: 0,
-    nonQualifyingLOPYears: 0,
-    nonQualifyingLOPMonths: 0,
-    nonQualifyingLOPDays: 0,
-    familyPensionerName: '',
-    familyPensionerDob: '',
-    familyPensionerAddYears: 0,
-    familyPensionEnhancedFrom: '',
-    familyPensionEnhancedTo: '',
-    familyPensionerDod: '',
-    daPercentage: 50,
-    recoveryAmount: 0,
-    commutationPension: 0,
-    commutationOneThirdPension: 0,
-    commutationOther: '',
-  });
-  setUploadedPdfs({
-    dateAppointmentConsolidatedPdf: null,
-    dateRetirementPdf: null,
-    dateOfDeathPdf: null,
-  });
-  setMessage('');
-  setError('');
-};
+  const clearForm = () => {
+    setFormData({
+      ppoNo: '',
+      nakanaNo: '',
+      nimuNo: '',
+      municipality: '',
+      employeeName: '',
+      post: '',
+      addressLine1: '',
+      addressLine2: '',
+      employeeDob: '',
+      dateAppointmentConsolidated: '',
+      dateAppointmentRegular: '',
+      dateRetirement: '',
+      dateOfDeath: '',
+      natureRetirement: '',
+      lastPayDrawn: 0,
+      grossServiceYears: 0,
+      grossServiceMonths: 0,
+      grossServiceDays: 0,
+      periodRegularServiceFrom: '',
+      periodRegularServiceTo: '',
+      periodContingencyServiceYears: 0,
+      periodContingencyServiceMonths: 0,
+      periodContingencyServiceDays: 0,
+      nonQualifyingBoyServiceYears: 0,
+      nonQualifyingBoyServiceMonths: 0,
+      nonQualifyingBoyServiceDays: 0,
+      nonQualifyingSuspensionYears: 0,
+      nonQualifyingSuspensionMonths: 0,
+      nonQualifyingSuspensionDays: 0,
+      nonQualifyingLOPYears: 0,
+      nonQualifyingLOPMonths: 0,
+      nonQualifyingLOPDays: 0,
+      familyPensionerName: '',
+      familyPensionerDob: '',
+      familyPensionerAddYears: 0,
+      familyPensionEnhancedFrom: '',
+      familyPensionEnhancedTo: '',
+      familyPensionerDod: '',
+      daPercentage: 50,
+      recoveryAmount: 0,
+      commutationPension: 0,
+      commutationOneThirdPension: 0,
+      commutationOther: '',
+    });
+    setUploadedPdfs({
+      dateAppointmentConsolidatedPdf: null,
+      dateRetirementPdf: null,
+      dateOfDeathPdf: null,
+    });
+    setMessage('');
+    setError('');
+  };
 
   // Helper to calculate family pensioner total DOB (DOB + ADD years)
   const getFamilyPensionerTotalDob = () => {
@@ -385,27 +385,29 @@ function App() {
       });
 
       if (!response.ok) {
-  const errorData = await response.json().catch(() => ({}));
+        const errorData = await response.json().catch(() => ({}));
 
-  // Handle array of validation errors
-  if (Array.isArray(errorData)) {
-    const errorMessages = errorData.map(err => {
-      const field = err.loc ? err.loc.join(".") : "unknown";
-      return `${field}: ${err.msg}`;
-    }).join("\n");
-    throw new Error(errorMessages);
-  }
+        // Handle array of validation errors
+        if (Array.isArray(errorData)) {
+          const errorMessages = errorData.map(err => {
+            const field = err.loc ? err.loc.join(".") : "unknown";
+            return `${field}: ${err.msg}`;
+          }).join("\n");
+          throw new Error(errorMessages);
+        }
 
-  if (errorData.detail && Array.isArray(errorData.detail)) {
-    const errorMessages = errorData.detail.map(err => {
-      const field = err.loc ? err.loc.join(".") : "unknown";
-      return `${field}: ${err.msg}`;
-    }).join("\n");
-    throw new Error(errorMessages);
-  }
+        if (errorData.detail && Array.isArray(errorData.detail)) {
+          const errorMessages = errorData.detail.map(err => {
+            const field = err.loc ? err.loc.join(".") : "unknown";
+            return `${field}: ${err.msg}`;
+          }).join("\n");
+          throw new Error(errorMessages);
+        }
 
-  throw new Error(errorData.detail || errorData.message || `HTTP error! status: ${response.status}`);
-}
+        throw new Error(errorData.detail || errorData.message || `HTTP error! status: ${response.status}`);
+      } else {
+        setMessage("Pension details submitted successfully!"); // <-- Add this line
+      }
 
 
     } catch (err) {
@@ -786,13 +788,13 @@ function App() {
                         name="dateAppointmentConsolidatedPdf"
                         accept="application/pdf"
                         onChange={(e) => handlePdfUpload(e, 'dateAppointmentConsolidatedPdf')}
-                        className="d-none" // Hide the default file input
+                        className="d-none"
                       />
-                      {uploadedPdfs.dateAppointmentConsolidatedPdf && (
-                        <span className="ms-2 text-muted text-sm file-name-display">
-                          {uploadedPdfs.dateAppointmentConsolidatedPdf.name}
-                        </span>
-                      )}
+                      <span className="ms-2 text-muted text-sm file-name-display">
+                        {uploadedPdfs.dateAppointmentConsolidatedPdf
+                          ? uploadedPdfs.dateAppointmentConsolidatedPdf.name
+                          : "No file chosen"}
+                      </span>
                     </div>
                     <small className="form-text text-muted">Leave blank or select a date.</small>
                   </div>
@@ -845,6 +847,7 @@ function App() {
                     </div>
                   </div>
                 </div>
+                // ...existing code...
                 <div className="row mb-3">
                   <label htmlFor="dateOfDeath" className="col-sm-6 col-form-label">
                     8B. Date of Death:
@@ -859,7 +862,12 @@ function App() {
                         value={formData.dateOfDeath}
                         onChange={handleChange}
                       />
-                      <label htmlFor="dateOfDeathPdf" className="btn btn-upload-pdf">
+                      <label
+                        htmlFor="dateOfDeathPdf"
+                        className={`btn btn-upload-pdf${!formData.dateOfDeath ? ' disabled' : ''}`}
+                        disabled={!formData.dateOfDeath}
+                        style={{ pointerEvents: !formData.dateOfDeath ? 'none' : 'auto', opacity: !formData.dateOfDeath ? 0.6 : 1 }}
+                      >
                         Upload PDF
                       </label>
                       <input
@@ -868,7 +876,8 @@ function App() {
                         name="dateOfDeathPdf"
                         accept="application/pdf"
                         onChange={(e) => handlePdfUpload(e, 'dateOfDeathPdf')}
-                        className="d-none" // Hide the default file input
+                        className="d-none"
+                        disabled={!formData.dateOfDeath}
                       />
                       {uploadedPdfs.dateOfDeathPdf && (
                         <span className="ms-2 text-muted text-sm file-name-display">
@@ -878,6 +887,7 @@ function App() {
                     </div>
                   </div>
                 </div>
+
                 <div className="row mb-3">
                   <label htmlFor="natureRetirement" className="col-sm-6 col-form-label">
                     9. Nature of Retirement:
