@@ -4,7 +4,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import "../../Styles/Signin.css";
 import axios from 'axios'
 function Signin() {
-    const [email, setemail] = useState('')
+    const [phone, setphone] = useState('')
     const [password, setpassword] = useState('')
     const navigate = useNavigate()
     const [messages, setmessages] = useState(false)
@@ -13,14 +13,16 @@ function Signin() {
 
 const handlelogin = (e) => {
     e.preventDefault();
-    axios.post('http://139.59.25.185/user_auth/login', { email, password })
+    axios.post('http://139.59.25.185/user_auth/login', { phone, password })
         .then(response => {
             console.log(response.data);
-            setmodalbody(true);
-            setmessages("Login successful");
-            setIsLoginSuccess(true); 
-            setemail('');
+            localStorage.setItem('phone', phone);
+            // setmodalbody(true);
+            // setmessages("Login successful");
+            // setIsLoginSuccess(true); 
+            setphone('');
             setpassword('');
+            navigate('/home',{ state: { phone } });
         })
         .catch(error => {
             setmodalbody(true);
@@ -30,12 +32,12 @@ const handlelogin = (e) => {
         });
 };
 
-const handleCloseModal = () => {
-    setmodalbody(false);
-    if (isLoginSuccess) {
-        navigate('/viewform');
-    }
-};
+// const handleCloseModal = () => {
+//     setmodalbody(false);
+//     if (isLoginSuccess) {
+//         navigate('/home',{ state: { phone } });
+//     }
+// };
 
     return (
         <div className="signin-section d-flex justify-content-center align-items-center vh-100">
@@ -48,12 +50,12 @@ const handleCloseModal = () => {
                             </h4>
 
                             <div className="mb-3">
-                                <label className="form-label">Email</label>
+                                <label className="form-label">Phone</label>
                                 <input
-                                    type="email"
-                                    placeholder="Email"
+                                    type="phone"
+                                    placeholder="Phone"
                                     className="form-control"
-                                    onChange={(e) => setemail(e.target.value)}
+                                    onChange={(e) => setphone(e.target.value)}
                                 />
                             </div>
 
@@ -70,7 +72,7 @@ const handleCloseModal = () => {
                                 <button className="btn btn-primary w-100" >Sign In</button>
                             </div>
 
-                            <div className="Signup-forgot-section d-flex flex-column flex-sm-row justify-content-between align-items-center mt-3">
+                            {/* <div className="Signup-forgot-section d-flex flex-column flex-sm-row justify-content-between align-items-center mt-3">
                                 <p className="mb-2 mb-sm-0 signin-section">
                                     Don't have an account?{" "}
                                     <Link to="/signup" style={{ textDecoration: "none" }}>
@@ -80,26 +82,12 @@ const handleCloseModal = () => {
                                 <Link to="/forgotpassword" className="forgot-section" style={{ textDecoration: "none" }}>
                                     Forgot password
                                 </Link>
-                            </div>
+                            </div> */}
                         </form>
                         {/* <div className='d-flex justify-content-center align-items-center my-3'>
                          <Link to="/apply" className='btn btn-primary' style={{textDecoration:"none",fontSize:"15px",color:"white",fontWeight:"bold"}}>View Form</Link>
                        </div> */}
-                        {modalbody &&
-                            (
-                                <div className="modal-overlay">
-                                    <div className='modal-content'>
-                                        <button className='btn-close btn-primary' onClick={handleCloseModal}></button>
-
-                                        <p>{messages}</p>
-                                        <div className='close-section d-flex justify-content-center align-items-center'>
-                                            <button className='btn btn-primary close-btn' onClick={handleCloseModal}>Close</button>
-
-
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
+                        
                     </div>
                 </div>
             </div>

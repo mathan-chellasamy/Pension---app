@@ -1,0 +1,75 @@
+.home-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Hero Banner */
+.hero {
+  text-align: center;
+  background: #5a8dfc; /* Blue */
+  color: white;
+  padding: 40px 20px;
+  border-radius: 15px;
+  margin-bottom: 40px;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: #dbeafe;
+}
+
+/* Stats Row */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap; /* Responsive for smaller screens */
+}
+
+.stat-card {
+  flex: 1;
+  max-width: 220px;
+  text-align: center;
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.stat-card p {
+  font-size: 1.8rem;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* Color palettes */
+.stat-card.blue {
+  background: linear-gradient(135deg, #74a4f2, #3b5bc1);
+}
+
+.stat-card.green {
+  background: linear-gradient(135deg, #22c55e, #166534);
+}
+
+.stat-card.orange {
+  background: linear-gradient(135deg, #b58b6d, #ed977a);
+}
+
+.stat-card.red {
+  background: linear-gradient(135deg, #ef4444, #7f1d1d);
+}

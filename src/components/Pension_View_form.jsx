@@ -1,46 +1,44 @@
 import React, { useEffect, useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import axios from "axios";
+import { useParams } from "react-router-dom";
 
-function PensionDetailsView() {
+function Pension_View_form() {
+  const { na_ka_no } = useParams();
+  console.log("na_ka_no:", na_ka_no);
+  const decodedNaKaNo = decodeURIComponent(na_ka_no);
   const [formData, setFormData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Helper function to format dates
   const formatDate = (dateStr) => {
     if (!dateStr) return "N/A";
     const date = new Date(dateStr);
-    return date.toLocaleDateString("en-GB"); // dd/mm/yyyy
+    return date.toLocaleDateString("en-GB");
   };
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const municipalityId = "NAKA12345"; // Hardcoded for now, you can make it dynamic
         const response = await axios.get(
-          `http://139.59.25.185/initiator/initiator/${municipalityId}`,
-          {
-            headers: {
-              accept: "application/json",
-            },
-          }
-        );
-
-        if (response.data.status === "success") {
-          setFormData(response.data.data);
-        } else {
-          setError("Failed to fetch data");
-        }
+  `http://139.59.25.185/pensioner/by-na_ka-no?na_ka_no=${decodedNaKaNo}`,
+  { headers: { accept: "application/json" } }
+);
+        // if (response.data.status === "success") {
+          setFormData(response.data);
+        // } else {
+        //   console.log("Error fetching data:", response.data);
+        //   setError("Failed to fetch data");
+        // }
       } catch (err) {
-        setError("Error fetching data");
+        setError(err.message);
+         console.error("Fetch error:", err);
       } finally {
         setLoading(false);
       }
     };
-
     fetchData();
-  }, []);
+  }, [na_ka_no]);
 
   if (loading) {
     return (
@@ -73,130 +71,84 @@ function PensionDetailsView() {
               <span className="form-control bg-light">{formData.na_ka_no || "N/A"}</span>
             </div>
           </div>
-
           <div className="row mb-3">
             <label className="col-sm-4 col-form-label">Ni Mu No:</label>
             <div className="col-sm-8">
               <span className="form-control bg-light">{formData.ni_mu_no || "N/A"}</span>
             </div>
           </div>
-
           <div className="row mb-3">
             <label className="col-sm-4 col-form-label">Employee Name:</label>
             <div className="col-sm-8">
               <span className="form-control bg-light">{formData.employee_name || "N/A"}</span>
             </div>
           </div>
-
           <div className="row mb-3">
-            <label className="col-sm-4 col-form-label">Post Name:</label>
+            <label className="col-sm-4 col-form-label">Municipality:</label>
             <div className="col-sm-8">
-              <span className="form-control bg-light">{formData.post_name || "N/A"}</span>
+              <span className="form-control bg-light">{formData.municipality || "N/A"}</span>
             </div>
           </div>
-
           <div className="row mb-3">
-            <label className="col-sm-4 col-form-label">Nature of Retirement:</label>
+            <label className="col-sm-4 col-form-label">Post:</label>
             <div className="col-sm-8">
-              <span className="form-control bg-light">{formData.retirement_nature || "N/A"}</span>
+              <span className="form-control bg-light">{formData.post || "N/A"}</span>
             </div>
           </div>
-
-          <div className="row mb-3">
-            <label className="col-sm-4 col-form-label">Date of Birth:</label>
-            <div className="col-sm-8">
-              <span className="form-control bg-light">{formatDate(formData.date_birth)}</span>
-            </div>
-          </div>
-
-          <div className="row mb-3">
-            <label className="col-sm-4 col-form-label">Date of Appointment:</label>
-            <div className="col-sm-8">
-              <span className="form-control bg-light">{formatDate(formData.date_appointment)}</span>
-            </div>
-          </div>
-
-          <div className="row mb-3">
-            <label className="col-sm-4 col-form-label">Date of Appointment (Consol):</label>
-            <div className="col-sm-8">
-              <span className="form-control bg-light">{formatDate(formData.date_appointment_consol)}</span>
-            </div>
-          </div>
-
           <div className="row mb-3">
             <label className="col-sm-4 col-form-label">Date of Retirement:</label>
             <div className="col-sm-8">
-              <span className="form-control bg-light">{formatDate(formData.date_retirement)}</span>
-            </div>
-          </div>
-
-          <div className="row mb-3">
-            <label className="col-sm-4 col-form-label">Date of Death:</label>
-            <div className="col-sm-8">
-              <span className="form-control bg-light">{formatDate(formData.date_death)}</span>
+              <span className="form-control bg-light">{formatDate(formData.date_of_retirement)}</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Pension Details Section */}
-      <div className="card mb-4">
-        <div className="card-header bg-primary text-white">Pension Details</div>
-        <div className="card-body">
-          <div className="row mb-3">
-            <label className="col-sm-4 col-form-label">Last Pay Drawn:</label>
-            <div className="col-sm-8">
-              <span className="form-control bg-light">{formData.last_pay_drawn || "N/A"}</span>
-            </div>
-          </div>
-
-          <div className="row mb-3">
-            <label className="col-sm-4 col-form-label">Pension Amount:</label>
-            <div className="col-sm-8">
-              <span className="form-control bg-light">{formData.pension || "N/A"}</span>
-            </div>
-          </div>
-
-          <div className="row mb-3">
-            <label className="col-sm-4 col-form-label">Pension From:</label>
-            <div className="col-sm-8">
-              <span className="form-control bg-light">{formatDate(formData.pension_from)}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Address Section */}
-      <div className="card mb-4">
-        <div className="card-header bg-primary text-white">Address</div>
-        <div className="card-body">
-          <div className="row mb-3">
-            <label className="col-sm-4 col-form-label">Address Line 1:</label>
-            <div className="col-sm-8">
-              <span className="form-control bg-light">{formData.address_line1 || "N/A"}</span>
-            </div>
-          </div>
-          <div className="row mb-3">
-            <label className="col-sm-4 col-form-label">Address Line 2:</label>
-            <div className="col-sm-8">
-              <span className="form-control bg-light">{formData.address_line2 || "N/A"}</span>
-            </div>
+      {/* Document Download Section */}
+      {formData.has_docs && (
+        <div className="card mb-4">
+          <div className="card-header bg-success text-white">Download Documents</div>
+          <div className="card-body">
+            {formData.has_docs.appointment && formData.download_links?.appointment && (
+              <a
+                href={`http://139.59.25.185${formData.download_links.appointment}`}
+                className="btn btn-outline-primary m-2"
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+              >
+                Download Appointment Document
+              </a>
+            )}
+            {formData.has_docs.retirement && formData.download_links?.retirement && (
+              <a
+                href={`http://139.59.25.185${formData.download_links.retirement}`}
+                className="btn btn-outline-primary m-2"
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+              >
+                Download Retirement Document
+              </a>
+            )}
+            {formData.has_docs.death && formData.download_links?.death && (
+              <a
+                href={`http://139.59.25.185${formData.download_links.death}`}
+                className="btn btn-outline-primary m-2"
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+              >
+                Download Death Document
+              </a>
+            )}
           </div>
         </div>
-      </div>
+      )}
 
-      {/* Additional Info */}
-      <div className="card mb-4">
-        <div className="card-header bg-secondary text-white">Additional Info</div>
-        <div className="card-body">
-          <p><strong>PPO No:</strong> {formData.ppo_no || "N/A"}</p>
-          <p><strong>Municipality ID:</strong> {formData.municipality_id || "N/A"}</p>
-          <p><strong>Created At:</strong> {formatDate(formData.created_at)}</p>
-          <p><strong>Updated At:</strong> {formData.updated_at ? formatDate(formData.updated_at) : "N/A"}</p>
-        </div>
-      </div>
+      {/* You can add more sections here for other fields as needed */}
     </div>
   );
 }
 
-export default PensionDetailsView;
+export default Pension_View_form;
